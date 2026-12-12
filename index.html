@@ -99,9 +99,9 @@
   .slot img { width: 44px; height: 44px; image-rendering: pixelated; }
   .nm { display: block; font-weight: 800; font-size: 16px; line-height: 1.3; text-shadow: 2px 2px 0 rgba(0, 0, 0, .55); }
   .sub { display: block; font-size: 13px; color: var(--muted); margin-top: 1px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
-  .tag { font-size: 12px; line-height: 1; padding: 4px 6px; background: #17181c; color: #c9ced9; border: 1px solid #3d414b; }
-  .tag.wing { color: #55ffff; border-color: #1f4a52; }
+  .tags { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px; margin-top: 5px; }
+  .tag { flex: none; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; line-height: 1.2; padding: 3px 6px; background: #17181c; color: #c9ced9; border: 1px solid #3d414b; }
+  .tag.weapon { color: #55ffff; border-color: #1f4a52; }
   .tag.lock { color: #ff8a8a; border-color: #5a2e33; }
 
   /* ---------- 下のセクション ---------- */
@@ -693,7 +693,7 @@ function tags(w) {
   return (isNaN(cd) ? "" : `<span class="tag">CT ${cd}秒</span>`) +
     (w.line ? `<span class="tag">${esc(w.line)}</span>` : "") +
     (w.title ? `<span class="tag lock">称号 ${esc(w.title)}</span>` : "") +
-    (w.special ? `<span class="tag wing">専用武器</span>` : "");
+    (w.special ? `<span class="tag weapon">専用武器</span>` : "");
 }
 
 function renderDrops() {
