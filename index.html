@@ -5,138 +5,341 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SPAI ティア表</title>
 <meta name="description" content="Minecraft 1.19.2 コロシアムPvP用Mod「SPAI」の必殺技・専用武器のティア表と詳細仕様">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #14161c; --panel: #1c1f27; --panel-2: #242833; --line: #313644;
-    --text: #e8eaf0; --muted: #9aa1b2; --accent: #7fd3ff;
+    color-scheme: dark;
+    --bg: #16171b; --panel: #1f2126; --panel-2: #282b32; --line: #353841;
+    --text: #eceef2; --muted: #a3a9b7; --sky: #8cc4ff;
     --s: #ff5b6e; --a: #ff9f43; --b: #ffd54a; --c: #6fd67a;
     --mc-gray: #aaaaaa; --mc-aqua: #55ffff; --mc-daqua: #00aaaa; --mc-red: #ff5555;
+    --pixel: "DotGothic16", "Hiragino Sans", "Noto Sans JP", sans-serif;
   }
-  * { box-sizing: border-box; }
-  html { color-scheme: dark; }
+  * { box-sizing: border-box; min-width: 0; }
   body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", system-ui, sans-serif;
-    line-height: 1.6;
+    margin: 0; background: var(--bg); color: var(--text); overflow-x: clip;
+    font: 16px/1.6 "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", system-ui, sans-serif;
   }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
-  header h1 { margin: 0; font-size: 28px; letter-spacing: .02em; }
-  header p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
-  .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 28px 0 14px; }
-  .seg { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
-  .seg button {
-    appearance: none; border: 0; background: transparent; color: var(--muted);
-    font: inherit; font-size: 14px; padding: 7px 16px; border-radius: 7px; cursor: pointer;
-  }
-  .seg button[aria-pressed="true"] { background: var(--panel-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
-  .seg button:focus-visible, .tile:focus-visible, .close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .league-note { color: var(--muted); font-size: 13px; }
+  img { max-width: 100%; }
+  .in { max-width: 1080px; margin: 0 auto; padding-inline: max(4vw, 16px); }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
 
-  .tiers { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); }
-  .row { display: grid; grid-template-columns: 84px 1fr; min-height: 104px; border-top: 1px solid var(--line); }
-  .row:first-child { border-top: 0; }
-  .label { display: grid; place-items: center; font-size: 34px; font-weight: 800; color: #15171d; }
+  /* ---------- ヒーロー：昼のコロシアム ---------- */
+  .hero { position: relative; height: clamp(300px, 44vw, 470px); overflow: hidden; background: #6ea0ee; }
+  .hero svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .hero .title { position: absolute; left: 0; right: 0; top: clamp(18px, 4vw, 44px); }
+  .hero h1 {
+    margin: 0; font-family: var(--pixel); font-weight: 400; color: #fff;
+    font-size: clamp(34px, 6vw, 58px); line-height: 1.05; letter-spacing: .02em;
+    text-shadow: 4px 4px 0 #2b3d70;
+  }
+  .hero .title p {
+    margin: 10px 0 0; font-family: var(--pixel); color: #fff; font-size: clamp(14px, 1.7vw, 17px);
+    text-shadow: 2px 2px 0 #2b3d70;
+  }
+  .ver { display: inline-block; background: #2b3d70; color: #ffff7a; padding: 1px 8px; margin-left: 4px; text-shadow: none; }
+  .drops { position: absolute; inset: 0; pointer-events: none; }
+  .drop {
+    position: absolute; pointer-events: auto; cursor: pointer; padding: 6px; border: 0; background: none;
+    width: calc(var(--sz) + 12px); height: calc(var(--sz) + 12px);
+    transform: translate(-50%, -50%);
+  }
+  .drop img {
+    display: block; width: var(--sz); height: var(--sz); image-rendering: pixelated;
+    animation: bob 3.2s ease-in-out infinite; animation-delay: var(--d);
+  }
+  .drop::after {
+    content: ""; position: absolute; left: 50%; bottom: -10px; width: 60%; height: 6px; transform: translateX(-50%);
+    background: rgba(40, 30, 10, .28); border-radius: 50%;
+  }
+  .drop:hover img { animation-play-state: paused; transform: translateY(-6px) scale(1.12); }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+
+  /* ---------- リーグ切り替え ---------- */
+  .board { padding-block: 28px 8px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-bottom: 16px; }
+  .seg { display: inline-flex; gap: 6px; }
+  .mcbtn {
+    appearance: none; cursor: pointer; font-family: var(--pixel); font-size: 16px; color: #e0e0e0;
+    min-height: 44px; padding: 0 20px; background: #6f6f6f; border: 2px solid #000;
+    box-shadow: inset 2px 2px 0 #aaa, inset -2px -3px 0 #4c4c4c; text-shadow: 2px 2px 0 #383838;
+  }
+  .mcbtn:hover { background: #7f86a8; box-shadow: inset 2px 2px 0 #bcc3e6, inset -2px -3px 0 #545b7c; }
+  .mcbtn[aria-pressed="true"] { color: #ffffa0; border-color: #fff; background: #7f86a8; box-shadow: inset 2px 2px 0 #bcc3e6, inset -2px -3px 0 #545b7c; }
+  .league-note { color: var(--muted); font-size: 14px; }
+
+  /* ---------- ティア表 ---------- */
+  .tiers { display: grid; gap: 8px; }
+  .row { display: grid; grid-template-columns: 92px minmax(0, 1fr); background: var(--panel); border: 2px solid #0d0e10; }
+  .label {
+    display: grid; place-items: center; font-family: var(--pixel); font-size: 44px; color: #1b1c20;
+    box-shadow: inset 4px 4px 0 rgba(255, 255, 255, .38), inset -4px -4px 0 rgba(0, 0, 0, .28);
+  }
   .label.s { background: var(--s); } .label.a { background: var(--a); } .label.b { background: var(--b); } .label.c { background: var(--c); }
-  .items { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px; align-items: center; }
-  .empty { color: #5d6476; font-size: 13px; padding-left: 4px; }
+  .items {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 238px), 1fr)); gap: 8px; padding: 10px;
+    background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+  .empty { color: #6a7080; font-size: 14px; align-self: center; padding: 14px 6px; font-family: var(--pixel); }
   .tile {
-    appearance: none; font: inherit; color: inherit; cursor: pointer;
-    display: grid; grid-template-columns: 48px auto; gap: 10px; align-items: center;
-    background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px;
-    padding: 8px 14px 8px 8px; text-align: left; min-width: 210px;
+    appearance: none; cursor: pointer; text-align: left;
+    display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 12px; align-items: center;
+    background: var(--panel-2); border: 2px solid #3d414b; padding: 8px 12px 8px 8px;
     transition: transform .12s ease, border-color .12s ease, background .12s ease;
   }
-  .tile:hover { transform: translateY(-2px); border-color: #4a5266; background: #2a2f3b; }
-  .tile img { width: 48px; height: 48px; image-rendering: pixelated; background: #11131a; border-radius: 6px; padding: 4px; }
-  .tile .nm { font-weight: 700; font-size: 15px; }
-  .tile .sub { font-size: 12px; color: var(--muted); }
-  .legend { margin-top: 14px; color: var(--muted); font-size: 13px; }
+  .tile:hover { transform: translateY(-2px); border-color: #fff; background: #30343c; }
+  .slot {
+    width: 60px; height: 60px; display: grid; place-items: center; background: #8b8b8b;
+    box-shadow: inset 3px 3px 0 #373737, inset -3px -3px 0 #ffffff;
+  }
+  .slot img { width: 44px; height: 44px; image-rendering: pixelated; }
+  .nm { display: block; font-weight: 800; font-size: 16px; line-height: 1.3; text-shadow: 2px 2px 0 rgba(0, 0, 0, .55); }
+  .sub { display: block; font-size: 13px; color: var(--muted); margin-top: 1px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+  .tag { font-size: 12px; line-height: 1; padding: 4px 6px; background: #17181c; color: #c9ced9; border: 1px solid #3d414b; }
+  .tag.lock { color: #ff8a8a; border-color: #5a2e33; }
 
+  /* ---------- 下のセクション ---------- */
+  section.more { padding-block: 34px 0; }
+  h2.sec { font-family: var(--pixel); font-weight: 400; font-size: clamp(22px, 3vw, 28px); line-height: 1.2; margin: 0 0 6px; }
+  .lead { margin: 0 0 16px; color: var(--muted); font-size: 15px; max-width: 70ch; }
+  .cds { display: grid; gap: 6px; }
+  .cd {
+    appearance: none; cursor: pointer; border: 0; background: none; padding: 0; text-align: left;
+    display: grid; grid-template-columns: 34px minmax(0, 11em) minmax(0, 1fr) 3.2em; gap: 10px; align-items: center; min-height: 40px;
+  }
+  .cd img { width: 32px; height: 32px; image-rendering: pixelated; }
+  .cd .n { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .track { position: relative; height: 22px; background: #22242a; border: 2px solid #0d0e10; }
+  .fill { position: absolute; inset: 0 auto 0 0; box-shadow: inset 0 3px 0 rgba(255,255,255,.3), inset 0 -3px 0 rgba(0,0,0,.25); }
+  .cd .v { font-family: var(--pixel); font-size: 16px; text-align: right; }
+  .cd:hover .track { border-color: #fff; }
+
+  .kits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; }
+  .kit { background: var(--panel); border: 2px solid #0d0e10; box-shadow: inset 2px 2px 0 #2e3138; padding: 16px 18px; }
+  .kit h3 { margin: 0 0 8px; font-family: var(--pixel); font-weight: 400; font-size: 20px; }
+  .kit ul { margin: 0; padding-left: 1.2em; font-size: 15px; }
+  .kit li { margin: 4px 0; }
+  .kit.n h3 { color: #b9e6ff; } .kit.h h3 { color: #ffd0a0; }
+
+  .rars { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rar { display: flex; align-items: center; gap: 8px; background: var(--panel); border: 2px solid #0d0e10; padding: 8px 12px; font-size: 15px; }
+  .rar i { width: 14px; height: 14px; box-shadow: inset -2px -2px 0 rgba(0,0,0,.3); }
+  .rar b { font-weight: 800; }
+  .rar small { color: var(--muted); font-size: 13px; }
+
+  footer { margin-top: 40px; padding-block: 22px 40px; border-top: 2px solid #0d0e10; background: #121316; color: var(--muted); font-size: 13px; }
+  footer p { margin: 0 0 6px; max-width: 90ch; }
+
+  /* ---------- 詳細ダイアログ ---------- */
   dialog {
-    width: min(720px, calc(100vw - 24px)); max-height: calc(100vh - 32px);
-    background: var(--panel); color: var(--text); border: 1px solid var(--line);
-    border-radius: 14px; padding: 0; overflow: auto;
+    width: min(740px, calc(100vw - 24px)); max-height: calc(100vh - 32px); padding: 0; overflow: auto;
+    background: var(--panel); color: var(--text); border: 2px solid #000;
+    box-shadow: inset 3px 3px 0 #33363e, 0 20px 60px rgba(0, 0, 0, .6);
   }
-  dialog::backdrop { background: rgba(5, 6, 10, .72); }
-  .dhead { display: grid; grid-template-columns: 72px 1fr auto; gap: 16px; align-items: center; padding: 20px 20px 4px; }
-  .dhead img { width: 72px; height: 72px; image-rendering: pixelated; background: #11131a; border-radius: 10px; padding: 6px; }
-  .dhead h2 { margin: 0; font-size: 22px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-  .chip { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); color: var(--muted); }
-  .chip.tier { color: #15171d; font-weight: 800; border: 0; }
-  .close {
-    appearance: none; border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
-    width: 36px; height: 36px; border-radius: 9px; font-size: 18px; cursor: pointer; align-self: start;
-  }
-  .dbody { padding: 8px 20px 22px; }
-  .dbody h3 { font-size: 13px; letter-spacing: .06em; color: var(--muted); margin: 22px 0 8px; font-weight: 600; }
-
-  /* ゲーム内ツールチップ風 */
+  dialog::backdrop { background: rgba(5, 6, 10, .74); }
+  .dhead { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 20px 20px 16px; background: #26292f; border-bottom: 2px solid #0d0e10; }
+  .dhead .slot { width: 84px; height: 84px; }
+  .dhead .slot img { width: 64px; height: 64px; }
+  .dhead h2 { margin: 0; font-family: var(--pixel); font-weight: 400; font-size: 28px; line-height: 1.15; text-shadow: 2px 2px 0 rgba(0,0,0,.6); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip { font-size: 13px; padding: 3px 9px; background: #17181c; border: 1px solid var(--line); color: var(--muted); }
+  .chip.tier { color: #1b1c20; font-weight: 800; border-color: #000; box-shadow: inset 2px 2px 0 rgba(255,255,255,.35), inset -2px -2px 0 rgba(0,0,0,.25); }
+  .chip.lock { color: #ff8a8a; border-color: #5a2e33; }
+  .close { min-height: 44px; min-width: 44px; padding: 0; font-size: 18px; align-self: start; }
+  .dbody { padding: 4px 20px 24px; }
+  .dbody h3 { font-family: var(--pixel); font-weight: 400; font-size: 17px; color: var(--sky); margin: 22px 0 8px; }
   .mc {
     display: inline-block; max-width: 100%;
     background: rgba(16, 0, 16, .94); border: 2px solid #25025a; outline: 2px solid rgba(16, 0, 16, .94);
-    box-shadow: inset 0 0 0 1px #5000ff55; padding: 8px 12px; border-radius: 2px;
-    font-family: "Minecraft", "DotGothic16", ui-monospace, "Hiragino Sans", monospace; font-size: 14px; line-height: 1.55;
-    text-shadow: 2px 2px 0 rgba(0, 0, 0, .55);
+    box-shadow: inset 0 0 0 1px #5000ff55; padding: 8px 12px;
+    font-family: var(--pixel); font-size: 15px; line-height: 1.6; text-shadow: 2px 2px 0 rgba(0, 0, 0, .55);
   }
-  .mc .t { font-size: 15px; margin-bottom: 2px; }
+  .mc .t { font-size: 16px; margin-bottom: 2px; }
   .mc .g { color: var(--mc-gray); } .mc .d { color: var(--mc-daqua); } .mc .r { color: var(--mc-red); } .mc .q { color: var(--mc-aqua); }
   .mc .sp { height: .8em; }
-
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { color: var(--muted); font-weight: 500; width: 34%; }
+  .why { font-size: 15px; background: #17181c; border-left: 4px solid var(--tc, var(--sky)); padding: 10px 14px; }
+  .why b { color: #fff; }
+  .tw { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; width: 30%; }
   .dmg th, .dmg td { text-align: right; width: auto; }
   .dmg th:first-child, .dmg td:first-child { text-align: left; }
-  .dmg td { font-variant-numeric: tabular-nums; }
-  ul.notes { margin: 0; padding-left: 1.2em; font-size: 14px; }
-  ul.notes li { margin: 3px 0; }
-  .why { font-size: 14px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
-  .why b { color: var(--text); }
-  footer { margin-top: 36px; color: var(--muted); font-size: 12px; }
-  @media (max-width: 560px) {
-    .row { grid-template-columns: 56px 1fr; }
-    .label { font-size: 26px; }
-    .tile { min-width: 0; width: 100%; }
-    .dhead { grid-template-columns: 56px 1fr auto; }
-    .dhead img { width: 56px; height: 56px; }
-    th { width: 42%; }
+  .dmg td { font-family: var(--pixel); font-size: 17px; }
+  .dmg tr:first-child th { font-size: 13px; }
+  ul.notes { margin: 0; padding-left: 1.2em; font-size: 15px; }
+  ul.notes li { margin: 4px 0; }
+
+  @media (max-width: 600px) {
+    .row { grid-template-columns: 58px minmax(0, 1fr); }
+    .label { font-size: 32px; }
+    .cd { grid-template-columns: 30px minmax(0, 7.5em) minmax(0, 1fr) 2.8em; gap: 8px; }
+    .dhead { grid-template-columns: 60px minmax(0, 1fr) auto; padding: 16px; }
+    .dhead .slot { width: 60px; height: 60px; }
+    .dhead .slot img { width: 44px; height: 44px; }
+    .dhead h2 { font-size: 22px; }
+    .dbody { padding-inline: 16px; }
+    #dStats th, #dStats td { display: block; width: auto; }
+    #dStats th { border-bottom: 0; padding-bottom: 0; font-size: 13px; }
+    table { font-size: 14px; }
   }
-  @media (prefers-reduced-motion: reduce) { .tile { transition: none; } .tile:hover { transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .drop img { animation: none; }
+    .tile { transition: none; } .tile:hover { transform: none; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
+<header class="hero">
+  <svg class="scene" viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4c80dc"/><stop offset=".7" stop-color="#a9cdfa"/>
+      </linearGradient>
+      <pattern id="stripe" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="16" height="16" fill="#7a1420"/><rect width="8" height="16" fill="#e0303f"/>
+      </pattern>
+      <pattern id="sand" width="40" height="20" patternUnits="userSpaceOnUse">
+        <rect width="40" height="20" fill="#dcc08a"/><rect width="20" height="10" fill="#d2b47c"/><rect x="20" y="10" width="20" height="10" fill="#d6ba83"/>
+      </pattern>
+      <pattern id="brick" width="40" height="20" patternUnits="userSpaceOnUse">
+        <rect width="40" height="20" fill="#9a9fa8"/><rect y="9" width="40" height="2" fill="#868b94"/><rect x="19" width="2" height="9" fill="#868b94"/><rect x="0" y="11" width="2" height="9" fill="#868b94"/>
+      </pattern>
+    </defs>
+    <rect width="1200" height="440" fill="url(#sky)"/>
+    <!-- 四角い太陽 -->
+    <rect x="905" y="42" width="120" height="120" fill="#fff4b8" opacity=".35"/>
+    <rect x="930" y="67" width="70" height="70" fill="#fffbe0"/>
+    <!-- 雲 -->
+    <g fill="#fff" opacity=".9">
+      <rect x="150" y="158" width="150" height="20"/><rect x="180" y="142" width="80" height="16"/><rect x="280" y="168" width="60" height="10"/>
+      <rect x="700" y="150" width="180" height="22"/><rect x="740" y="134" width="90" height="16"/>
+    </g>
+    <g fill="#fff" opacity=".55">
+      <rect x="450" y="172" width="120" height="12"/><rect x="1040" y="158" width="110" height="14"/><rect x="0" y="178" width="90" height="12"/>
+    </g>
+    <!-- 遠くの山 -->
+    <path fill="#94b8ea" d="M0 270 V230 H60 V210 H130 V190 H200 V215 H260 V235 H340 V205 H420 V180 H480 V200 H560 V225 H640 V200 H720 V170 H790 V195 H860 V220 H940 V195 H1010 V175 H1080 V200 H1150 V225 H1200 V270 Z"/>
+    <path fill="#7fa6dd" d="M0 280 V255 H90 V240 H170 V255 H300 V245 H420 V258 H560 V240 H700 V252 H860 V238 H990 V255 H1100 V245 H1200 V280 Z"/>
+    <!-- コロシアムの奥の壁 -->
+    <rect x="0" y="262" width="1200" height="110" fill="url(#brick)"/>
+    <rect x="0" y="262" width="1200" height="6" fill="#c9cdd3"/>
+    <rect x="0" y="330" width="1200" height="42" fill="#000" opacity=".18"/>
+    <g fill="#9a9fa8">
+      <rect x="0" y="244" width="30" height="18"/><rect x="60" y="244" width="30" height="18"/><rect x="120" y="244" width="30" height="18"/><rect x="180" y="244" width="30" height="18"/>
+      <rect x="240" y="244" width="30" height="18"/><rect x="300" y="244" width="30" height="18"/><rect x="360" y="244" width="30" height="18"/><rect x="420" y="244" width="30" height="18"/>
+      <rect x="480" y="244" width="30" height="18"/><rect x="540" y="244" width="30" height="18"/><rect x="600" y="244" width="30" height="18"/><rect x="660" y="244" width="30" height="18"/>
+      <rect x="720" y="244" width="30" height="18"/><rect x="780" y="244" width="30" height="18"/><rect x="840" y="244" width="30" height="18"/><rect x="900" y="244" width="30" height="18"/>
+      <rect x="960" y="244" width="30" height="18"/><rect x="1020" y="244" width="30" height="18"/><rect x="1080" y="244" width="30" height="18"/><rect x="1140" y="244" width="30" height="18"/>
+    </g>
+    <g fill="#c9cdd3">
+      <rect x="0" y="244" width="30" height="4"/><rect x="60" y="244" width="30" height="4"/><rect x="120" y="244" width="30" height="4"/><rect x="180" y="244" width="30" height="4"/>
+      <rect x="240" y="244" width="30" height="4"/><rect x="300" y="244" width="30" height="4"/><rect x="360" y="244" width="30" height="4"/><rect x="420" y="244" width="30" height="4"/>
+      <rect x="480" y="244" width="30" height="4"/><rect x="540" y="244" width="30" height="4"/><rect x="600" y="244" width="30" height="4"/><rect x="660" y="244" width="30" height="4"/>
+      <rect x="720" y="244" width="30" height="4"/><rect x="780" y="244" width="30" height="4"/><rect x="840" y="244" width="30" height="4"/><rect x="900" y="244" width="30" height="4"/>
+      <rect x="960" y="244" width="30" height="4"/><rect x="1020" y="244" width="30" height="4"/><rect x="1080" y="244" width="30" height="4"/><rect x="1140" y="244" width="30" height="4"/>
+    </g>
+    <!-- アーチ -->
+    <g fill="#3f434b">
+      <rect x="45" y="296" width="40" height="76"/><rect x="155" y="296" width="40" height="76"/><rect x="265" y="296" width="40" height="76"/><rect x="375" y="296" width="40" height="76"/>
+      <rect x="485" y="296" width="40" height="76"/><rect x="675" y="296" width="40" height="76"/><rect x="785" y="296" width="40" height="76"/>
+      <rect x="895" y="296" width="40" height="76"/><rect x="1005" y="296" width="40" height="76"/><rect x="1115" y="296" width="40" height="76"/>
+    </g>
+    <g fill="#2c2f35">
+      <rect x="45" y="296" width="40" height="10"/><rect x="155" y="296" width="40" height="10"/><rect x="265" y="296" width="40" height="10"/><rect x="375" y="296" width="40" height="10"/>
+      <rect x="485" y="296" width="40" height="10"/><rect x="675" y="296" width="40" height="10"/><rect x="785" y="296" width="40" height="10"/>
+      <rect x="895" y="296" width="40" height="10"/><rect x="1005" y="296" width="40" height="10"/><rect x="1115" y="296" width="40" height="10"/>
+    </g>
+    <!-- 正面の門 -->
+    <rect x="560" y="280" width="80" height="92" fill="#2c2f35"/>
+    <rect x="570" y="290" width="60" height="82" fill="#1f2126"/>
+    <g fill="#5a5f68"><rect x="580" y="290" width="4" height="82"/><rect x="598" y="290" width="4" height="82"/><rect x="616" y="290" width="4" height="82"/></g>
+    <!-- ボーダー（赤い斜めじま） -->
+    <rect x="0" y="372" width="1200" height="10" fill="url(#stripe)" opacity=".9"/>
+    <!-- 砂の床 -->
+    <rect x="0" y="382" width="1200" height="58" fill="url(#sand)"/>
+    <rect x="0" y="382" width="1200" height="10" fill="#000" opacity=".14"/>
+    <!-- 左右の塔 -->
+    <g>
+      <rect x="-20" y="200" width="120" height="182" fill="url(#brick)"/>
+      <rect x="-20" y="200" width="120" height="6" fill="#c9cdd3"/>
+      <rect x="60" y="200" width="40" height="182" fill="#000" opacity=".16"/>
+      <rect x="-20" y="182" width="30" height="18" fill="#9a9fa8"/><rect x="30" y="182" width="30" height="18" fill="#9a9fa8"/><rect x="80" y="182" width="20" height="18" fill="#868b94"/>
+      <rect x="20" y="240" width="24" height="36" fill="#2c2f35"/>
+      <rect x="1100" y="200" width="120" height="182" fill="url(#brick)"/>
+      <rect x="1100" y="200" width="120" height="6" fill="#c9cdd3"/>
+      <rect x="1180" y="200" width="40" height="182" fill="#000" opacity=".16"/>
+      <rect x="1100" y="182" width="30" height="18" fill="#9a9fa8"/><rect x="1150" y="182" width="30" height="18" fill="#9a9fa8"/><rect x="1200" y="182" width="20" height="18" fill="#868b94"/>
+      <rect x="1146" y="240" width="24" height="36" fill="#2c2f35"/>
+      <!-- 旗 -->
+      <rect x="38" y="130" width="4" height="52" fill="#5b3a1e"/><rect x="42" y="132" width="34" height="22" fill="#e0303f"/><rect x="42" y="150" width="34" height="4" fill="#7a1420"/>
+      <rect x="1158" y="130" width="4" height="52" fill="#5b3a1e"/><rect x="1162" y="132" width="34" height="22" fill="#e0303f"/><rect x="1162" y="150" width="34" height="4" fill="#7a1420"/>
+    </g>
+    <!-- 塔の影 -->
+    <path d="M100 382 H170 L150 440 H100 Z" fill="#000" opacity=".1"/>
+    <path d="M1220 382 H1290 L1270 440 H1220 Z" fill="#000" opacity=".1"/>
+  </svg>
+  <div class="title in">
     <h1>SPAI ティア表</h1>
-    <p>Minecraft 1.19.2 コロシアムPvP Mod「SPAI」 ・ v1.14.0 時点 ・ 武器を押すと説明と細かい仕様が開きます</p>
-  </header>
+    <p>Minecraft 1.19.2 コロシアムPvP Mod<span class="ver">v1.14.0</span></p>
+  </div>
+  <div class="drops" id="drops"></div>
+</header>
 
-  <div class="bar">
-    <div class="seg" role="group" aria-label="リーグ">
-      <button type="button" data-league="normal" aria-pressed="true">ノーマルリーグ</button>
-      <button type="button" data-league="hard" aria-pressed="false">ガチリーグ</button>
+<main>
+  <div class="board in">
+    <div class="bar">
+      <div class="seg" role="group" aria-label="リーグ">
+        <button class="mcbtn" type="button" data-league="normal" aria-pressed="true">ノーマルリーグ</button>
+        <button class="mcbtn" type="button" data-league="hard" aria-pressed="false">ガチリーグ</button>
+      </div>
+      <div class="league-note" id="leagueNote"></div>
     </div>
-    <div class="league-note" id="leagueNote"></div>
+    <div class="tiers" id="tiers"></div>
   </div>
 
-  <div class="tiers" id="tiers"></div>
-  <p class="legend">ティアは数値（ダメージ・射程・クールダウン・扱いやすさ）からの目安で、実戦のデータではありません。レアリティ（名前の色）は強さではなく、扱いの難しさと入手の難しさを表します。</p>
+  <section class="more in">
+    <h2 class="sec">クールダウン</h2>
+    <p class="lead">短いほど試合中に何度も使えます。フローズンウイングは凍てつく魂で手に入る使い切りの専用武器です。</p>
+    <div class="cds" id="cds"></div>
+  </section>
 
-  <footer>
-    ダメージは体力20（ハート10個）に対する値です。防具の軽減はバニラ1.19.2の計算式（鉄一式＝防御15、ダイヤ一式＝防御20・タフネス8）。<br>
-    共通の配布：左手に盾・弓・矢16・ステーキ8・即時回復IIのスプラッシュ2・選択中のSPAI。斧で盾を殴ると、相手の盾が5秒使えなくなります（バニラ仕様）。ノーマル＝石の剣と斧、ガチ＝鉄の剣と斧＋鉄防具（キルごとに1部位ずつダイヤへ）。
-  </footer>
-</div>
+  <section class="more in">
+    <h2 class="sec">試合で配られる装備</h2>
+    <p class="lead">どちらのリーグも、左手に盾・弓・矢16・ステーキ8・即時回復IIのスプラッシュ2と、選んだSPAIが配られます。</p>
+    <div class="kits">
+      <div class="kit n"><h3>ノーマルリーグ</h3><ul><li>防具なし</li><li>石の剣と石の斧</li><li>ダメージが通りやすく、技の一撃が重い</li></ul></div>
+      <div class="kit h"><h3>ガチリーグ</h3><ul><li>鉄防具一式。キルするたびに1部位ずつダイヤに昇格</li><li>鉄の剣と鉄の斧</li><li>防具でダメージが減るので、防具や盾を無視する技の価値が上がる</li></ul></div>
+    </div>
+  </section>
+
+  <section class="more in">
+    <h2 class="sec">レアリティ</h2>
+    <p class="lead">名前の色は強さではなく、扱いの難しさと入手の難しさを表します。ティアは数値（ダメージ・射程・クールダウン・扱いやすさ）からの目安で、実戦のデータではありません。</p>
+    <div class="rars" id="rars"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <p>ダメージは体力20（ハート10個）に対する値です。防具の軽減はバニラ1.19.2の計算式（鉄一式＝防御15、ダイヤ一式＝防御20・タフネス8）。</p>
+    <p>斧で盾を殴ると、相手の盾が5秒使えなくなります（バニラ仕様）。武器やアイコンを押すと、ゲーム内の説明と細かい仕様が開きます。</p>
+  </div>
+</footer>
 
 <dialog id="detail" aria-labelledby="dName">
   <div class="dhead">
-    <img id="dIcon" alt="">
+    <div class="slot"><img id="dIcon" alt=""></div>
     <div>
       <h2 id="dName"></h2>
       <div class="chips" id="dChips"></div>
     </div>
-    <button class="close" type="button" aria-label="閉じる" id="dClose">✕</button>
+    <button class="mcbtn close" type="button" aria-label="閉じる" id="dClose">✕</button>
   </div>
   <div class="dbody">
     <h3>ゲーム内の説明</h3>
@@ -144,15 +347,16 @@
     <h3>このティアの理由</h3>
     <div class="why" id="dWhy"></div>
     <h3>基本性能</h3>
-    <table id="dStats"></table>
+    <div class="tw"><table id="dStats"></table></div>
     <h3>ダメージ（防具別）</h3>
-    <table class="dmg" id="dDmg"></table>
+    <div class="tw"><table class="dmg" id="dDmg"></table></div>
     <h3>細かい仕様</h3>
     <ul class="notes" id="dNotes"></ul>
   </div>
 </dialog>
 
 <script>
+{
 const ICONS = {"clownfish": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB9UlEQVR4nO2VMUgjURCGv4hRAmlPhATirRaBC2Jhky1ED2yPYH2IcFWKI9VdYRGxs1VBGwUR6yB2snCCoJbKkTLZELgURpADF4IQeFdsdu+tWVd3N7KNf/XmwZt/5p/5efCOiBEL81gr5IR1XjyuBso1FKaAQWAgBahq2qGGHwQegVbICVVN23H7+pyL23EAvv7SX513+CUS67x4XI3J8czKN8TZJgB37bZN7heR74CrVFans99/8HevCECto5DPGIwWDwEwWg26D/cAnG5t+5JdhucIkqmPxMfGAPiAAcDj7jIA3YUS5fIqALu/O57kXnaNfASeChitBsme5FYcP1kD4OZg3zeZqqbRQMgq9BWgFXIinzHl5mSNx959LJVlBCCVNS+af15F+tSuUwmdo8+KANOurgpcNZMA5DMGMYuwh8tLk7ii1+3Zh7Fr5Dvg2EitkBPzGzt2LM8coLNQss/l8ipLyiQQzq59I4hn5zBKE2bwZd2+v2om4WCfil4HTOstKQgIZ9fIR9CngN090H24p2vJ3uverYswdnUUUNHrTCX+569JkoNTwkHZ1VGASZCQ/nX3ji34tasbIt+BQD+YX7t6KeD5F3jBj1298kQ+gsAKBLGrGwLtQHE6IX5+kuzaUZ6165sUYBUhx35IZUS+A+/4B2wnDhZvHOXCAAAAAElFTkSuQmCC", "dolphin": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABhklEQVR4nI2TTUsCURiFH8uCFhGDFpYjlRCIKGEgs2gREW2KSggXUUsjyFXboFXQP2jXPwnauRCpIYoQCkMyr4xTIxUIbaZFzTCTM9G7uV/vOfc5F24AnyoUj01rfnZ6FPDr6/M7ANg92EeOxlxm/zIoFI/NtKLQeeuyvbfVQ/SngSVOpJKu/bSieJq4DJzi+OQoALV6G4BEKukZp4fAKQao3t6xmMsBIMkTaFrLm8C63Sm2DMMhyV7PZbKs54s2RdDZHB4ft+e1ehv9xUAXwrUvyROg/iJw5rIyA4RDEiurC9xXLl1UY2MRm8JFoAuBX/mdBdfzRTOtKNyUy65GXQgSqSSvxkePSNNaLK1tAJhBAKPRdL2uLgRGo0n1Z914fvrO/tPrHIMAV2oFMTDFTbmMHI3ZzRaVHI3Zoiu1Qr0zAmoFgADA7PKhOTgqMSRHGI5Pk3198Mx70emn2/gm/WwbXJ+fBOxf5jSZ2dwBoKWWiGTmaakl3muPPWKbwGniefWvssQAX38mplv/RaxuAAAAAElFTkSuQmCC", "feather": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA8UlEQVR4nKWSsWrCUBSGv4izQ9YQKIkXdK+vUOjgKmiHLn2DPoDUPQ/h0BZcMwT6BiFZJcI1WUJWB1/gdkq4kattzFnv/b/zncOx/Ad61aBf/A5AFAaqt4EO6QSIwkAlaYYQbneDKAyUHqwtOhl8ff/gew5SljzP361/AaIwUMfDTp1OZwBse9SEbwJqRSFcpCzJi4rZ4xQh3NYSLdMh1fNKWQKQpFkT1vUBhqbu+rKSNMP3HADGk4V1+bcF0NXieE9eVKyWT613vbtxhM/tWuVFBXBV2wjYrN+a7r7nYNujP8NGg9oC4OX142rwJqBL/QLrZmN1vc52vQAAAABJRU5ErkJggg==", "soul": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABKUlEQVR4nH2TsW6EMBBEH8gCJzJdlIYyBRIfEH4+P5DUEVKKlDSn6846fAiJFNyQheJcgb2zMzu7m318L0s/LABc4gRAFYrtf0wzT95t922dARA8AOQWPKZ5C7LgMc0AtHWG4mO6J7BgBdmjJFUoNnDw0A8LMYGTbMmE9VEJBdZp64yY/tU4sQC8vjwDcDpft28LVHKBL3HCWZMUJLAtR0DrA4ATuGvKXaCO3D4C5ZuT63o8SpXjx1ZLqQP4/LntVAQP72+rWV+/e1ZgZ+rWBQt+xGpLvcQJ1zUlwa+AR2Bbqk3oBFISBVSh4KiuHxZO5yuwzkfXlOQaSctqmY+SBa5CQfCQW2bbHu3FsW22HLjvgmW0I6xjlelexLkCbM12/iXdLpX2IXj4A8J79GabWx4LAAAAAElFTkSuQmCC", "frozen_wing": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAApElEQVR4Xs2PzQ1AQBCFVaMYanJz1IAohaiAFhzdnHCTrLyVt5n9dWSSSZj3zTdk2e+qrHrFzotGt5y5vCkC3XyqcVXWEhozZEGRXDyup3FZ5pxLkSVAsOxPxwTMwcpcAzJ0AR6QRzwBfwHdTocnwIw5WE/AAB0TMHe/UAP1sJnlmIASvFsCQpAQkgCeKQfjLROiwIVSmVUEQ0AqM4UwBbzl39QNomtkHuxEmuIAAAAASUVORK5CYII=", "dark_metro": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAwklEQVR4XmNgoDWQEzL7L8qjBsbocngBSCMIS/LrgrGyqB1xhqBrRDYAryG4NKIbgNUQfBqxGQDioxhCyHaQYmRDYAGLYkCl/wYMQ2ChD8Mwi/z16jENsFNJ/b+q4jXcdFwaQWrsVNIwDQC5AKYAZghMI0gMoTkV0wUgDswFIEmYd0A2TUm7gKEZRKMYgG4ITAHMuSBDYJpBBnOwCGBPCzBDQC6AsNOgNkL8DMIgzRi2IwOYISCaoI24AMw2omykFAAAW7DptiL5F78AAAAASUVORK5CYII=", "rental_ressha": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABAUlEQVR4XqWSIQ/CMBCFJ1GEIBDTyM2BAYJHYNEkGIIFZgGL4Rcg+QmE4HE4lpDgCL8AAQRXeM1e2dqtWcIll/ba9767LnMcSyxaZcHU76xB03FYFZd5Ta65ILrxNPFkYo+0QnBJ8XXZVCacscY+E4KLvldUgDgkXgMCXcK87lTk4a7nKhPFeg0dclwv/SAAIAEQj7N47UfKwKQRGpgNwH3TlRAYAYA4y3hbtU1AOPXF+zBTEBjSjNCEgW8CMAEFfA6NOFPmbyNjAhScAJd8Djo9twPDjDUB0CEUcFxAaAa44RbS/wVCMIHcB1HH6M1ImI3u8SCEH83aMSvYLVfHf+MDTYJmXdWrknoAAAAASUVORK5CYII=", "nature_land": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAs0lEQVR4XmNgGLQgU17xPwyjyxEEIE333er+L2VnAGOSDQFpgGlu4mb97yoiCjcAp6sUktT+K5QagyVACkAaYRhmALLLkA2FGADUDMZAg0B8kAIYBvEt+PjBNmNzFcIAoGZxZ2m4BEgTDIPEQfLIhqIAmGYQRtYIk4N5EeZCrACmCWQDLLBgtiF7EdmVcABSCLMRPRphhsBciGEAsmYQwBeNWAG6AhAfppkoA7AB9GgcvAAAZo6THcnGYyEAAAAASUVORK5CYII=", "tomi_wind": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAsElEQVR4XmNgGL5Au2Dyf2SMLo8TbH35/f+P////r3v+DYzrTjz677/8DPGGgBTCDLn19TfcENsJ28BiIDl0PWDQcOrxfwm/PLBCmCYYBvFhBoLUoOsFA5DJIEmQc2GakDWCxEGGg9SALEPXzwBSBFIMUggzBIZhmkHeA6nD6Q1sfodpBvHxaoYBWDgguwSkGaQRq9PRAUgRyKkwQ0A0zO/oanECkG0wG0GGkaR56AEAjtECbYU62gIAAAAASUVORK5CYII="};
 const RARITY = {
   COMMON: { label: "コモン", color: "#CFCFCF" },
@@ -427,32 +631,60 @@ const $ = (id) => document.getElementById(id);
 let league = "normal";
 
 function esc(s) {
-  return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function cooldown(w) {
+  const row = w.stats.find(([k]) => k === "クールダウン");
+  return row ? parseFloat(row[1]) : NaN;
+}
+function tags(w) {
+  const cd = cooldown(w);
+  return (isNaN(cd) ? "" : `<span class="tag">CT ${cd}秒</span>`) +
+    (w.line ? `<span class="tag">${esc(w.line)}</span>` : "") +
+    (w.title ? `<span class="tag lock">称号 ${esc(w.title)}</span>` : "");
+}
+
+function renderDrops() {
+  const n = WEAPONS.length;
+  $("drops").innerHTML = WEAPONS.map((w, i) => {
+    const x = 12 + (76 * i) / Math.max(1, n - 1);
+    const y = i % 2 ? 47 : 39;
+    return `<button class="drop" type="button" data-id="${esc(w.id)}" aria-label="${esc(w.name)}の詳細" style="left:${x}%;top:${y}%;--sz:clamp(30px,4.6vw,56px);--d:${(-i * 0.37).toFixed(2)}s"><img src="${ICONS[w.id]}" alt=""></button>`;
+  }).join("");
 }
 
 function renderTiers() {
   $("leagueNote").textContent = LEAGUE_NOTE[league];
   document.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.league === league)));
-  const box = $("tiers");
-  box.innerHTML = "";
-  for (const t of ["S", "A", "B", "C"]) {
-    const row = document.createElement("div");
-    row.className = "row";
-    row.innerHTML = `<div class="label ${t.toLowerCase()}" aria-label="${t}ティア">${t}</div><div class="items"></div>`;
-    const items = row.querySelector(".items");
+  $("tiers").innerHTML = ["S", "A", "B", "C"].map((t) => {
     const list = WEAPONS.filter((w) => w.tier[league] === t);
-    if (!list.length) items.innerHTML = '<span class="empty">該当なし</span>';
-    for (const w of list) {
+    const items = list.length ? list.map((w) => {
       const r = RARITY[w.rarity];
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "tile";
-      btn.innerHTML = `<img src="${ICONS[w.id]}" alt=""><span><span class="nm" style="color:${r.color}">${esc(w.name)}</span><br><span class="sub">${esc(w.kind)} ・ ${esc(r.label)}</span></span>`;
-      btn.addEventListener("click", () => openDetail(w.id));
-      items.appendChild(btn);
-    }
-    box.appendChild(row);
-  }
+      return `<button class="tile" type="button" data-id="${esc(w.id)}">` +
+        `<span class="slot"><img src="${ICONS[w.id]}" alt=""></span>` +
+        `<span><span class="nm" style="color:${r.color}">${esc(w.name)}</span>` +
+        `<span class="sub">${esc(w.kind)} ・ ${esc(r.label)}</span><span class="tags">${tags(w)}</span></span></button>`;
+    }).join("") : '<span class="empty">該当なし</span>';
+    return `<div class="row"><div class="label ${t.toLowerCase()}" role="img" aria-label="${t}ティア">${t}</div><div class="items">${items}</div></div>`;
+  }).join("");
+}
+
+function renderCooldowns() {
+  const list = WEAPONS.map((w) => ({ w, cd: cooldown(w) })).filter((x) => !isNaN(x.cd)).sort((a, b) => a.cd - b.cd);
+  const max = Math.max(...list.map((x) => x.cd));
+  $("cds").innerHTML = list.map(({ w, cd }) => {
+    const r = RARITY[w.rarity];
+    return `<button class="cd" type="button" data-id="${esc(w.id)}"><img src="${ICONS[w.id]}" alt=""><span class="n" style="color:${r.color}">${esc(w.name)}</span>` +
+      `<span class="track"><span class="fill" style="width:${Math.max(3, (cd / max) * 100)}%;background:${r.color}"></span></span><span class="v">${cd}秒</span></button>`;
+  }).join("");
+}
+
+function renderRarities() {
+  $("rars").innerHTML = Object.entries(RARITY).map(([k, r]) => {
+    const names = WEAPONS.filter((w) => w.rarity === k).map((w) => w.name);
+    if (!names.length) return "";
+    return `<div class="rar"><i style="background:${r.color}"></i><b style="color:${r.color}">${esc(r.label)}</b><small>${esc(names.join("・"))}</small></div>`;
+  }).join("");
 }
 
 function openDetail(id) {
@@ -467,11 +699,13 @@ function openDetail(id) {
     `<span class="chip tier" style="background:${TIER_COLORS[t]}">${t}ティア（${league === "normal" ? "ノーマル" : "ガチ"}）</span>` +
     `<span class="chip">${esc(w.kind)}</span><span class="chip" style="color:${r.color}">${esc(r.label)}</span>` +
     (w.line ? `<span class="chip">${esc(w.line)}</span>` : "") +
+    (w.title ? `<span class="chip lock">必要な称号 ${esc(w.title)}</span>` : "") +
     `<span class="chip">ノーマル ${w.tier.normal} ／ ガチ ${w.tier.hard}</span>`;
   $("dTooltip").innerHTML =
     `<div class="t" style="color:${r.color}">${esc(w.name)}</div>` +
     w.tooltip.map(([c, s]) => (c === "sp" ? '<div class="sp"></div>' : `<div class="${c}">${esc(s)}</div>`)).join("");
   $("dWhy").innerHTML = w.why[league];
+  $("dWhy").style.setProperty("--tc", TIER_COLORS[t]);
   $("dStats").innerHTML = w.stats.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("");
   $("dDmg").innerHTML =
     `<tr>${w.dmg.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr>` +
@@ -483,19 +717,23 @@ function openDetail(id) {
   if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
 }
 
-function closeDetail() {
-  $("detail").close();
-}
-
 $("detail").addEventListener("close", () => history.replaceState(null, "", location.pathname + location.search));
-$("detail").addEventListener("click", (e) => { if (e.target === $("detail")) closeDetail(); });
-$("dClose").addEventListener("click", closeDetail);
-document.querySelectorAll(".seg button").forEach((b) =>
-  b.addEventListener("click", () => { league = b.dataset.league; renderTiers(); })
-);
+$("detail").addEventListener("click", (e) => { if (e.target === $("detail")) $("detail").close(); });
+$("dClose").addEventListener("click", () => $("detail").close());
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-id]");
+  if (b) openDetail(b.dataset.id);
+  const l = e.target.closest("[data-league]");
+  if (l) { league = l.dataset.league; renderTiers(); }
+});
 
+window.addEventListener("hashchange", () => { if (location.hash) openDetail(decodeURIComponent(location.hash.slice(1))); });
+renderDrops();
 renderTiers();
-if (location.hash) openDetail(location.hash.slice(1));
+renderCooldowns();
+renderRarities();
+if (location.hash) openDetail(decodeURIComponent(location.hash.slice(1)));
+}
 </script>
 </body>
 </html>
