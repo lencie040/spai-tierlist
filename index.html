@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SPAI ティア表</title>
-<meta name="description" content="Minecraft 1.19.2 コロシアムPvP用Mod「SPAI」の必殺技・専用武器のティア表と詳細仕様">
+<meta name="description" content="Minecraft 1.19.2 コロシアムPvP用Mod「SPAI」の必殺技のティア表と詳細仕様">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
@@ -101,6 +101,7 @@
   .sub { display: block; font-size: 13px; color: var(--muted); margin-top: 1px; }
   .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
   .tag { font-size: 12px; line-height: 1; padding: 4px 6px; background: #17181c; color: #c9ced9; border: 1px solid #3d414b; }
+  .tag.wing { color: #55ffff; border-color: #1f4a52; }
   .tag.lock { color: #ff8a8a; border-color: #5a2e33; }
 
   /* ---------- 下のセクション ---------- */
@@ -152,6 +153,10 @@
   .chip.lock { color: #ff8a8a; border-color: #5a2e33; }
   .close { min-height: 44px; min-width: 44px; padding: 0; font-size: 18px; align-self: start; }
   .dbody { padding: 4px 20px 24px; }
+  .wing { margin-top: 28px; padding-top: 6px; border-top: 2px solid #0d0e10; }
+  .wing h3.wt { display: flex; align-items: center; gap: 10px; font-size: 20px; color: #55ffff; }
+  .wing h3.wt img { width: 36px; height: 36px; image-rendering: pixelated; }
+  .wing h3.wt small { font-family: "Hiragino Sans", "Noto Sans JP", sans-serif; font-size: 13px; color: var(--muted); }
   .dbody h3 { font-family: var(--pixel); font-weight: 400; font-size: 17px; color: var(--sky); margin: 22px 0 8px; }
   .mc {
     display: inline-block; max-width: 100%;
@@ -184,8 +189,8 @@
     .dhead .slot img { width: 44px; height: 44px; }
     .dhead h2 { font-size: 22px; }
     .dbody { padding-inline: 16px; }
-    #dStats th, #dStats td { display: block; width: auto; }
-    #dStats th { border-bottom: 0; padding-bottom: 0; font-size: 13px; }
+    #dStats th, #dStats td, .wst th, .wst td { display: block; width: auto; }
+    #dStats th, .wst th { border-bottom: 0; padding-bottom: 0; font-size: 13px; }
     table { font-size: 14px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -305,7 +310,7 @@
 
   <section class="more in">
     <h2 class="sec">クールダウン</h2>
-    <p class="lead">短いほど試合中に何度も使えます。フローズンウイングは凍てつく魂で手に入る使い切りの専用武器です。</p>
+    <p class="lead">短いほど試合中に何度も使えます。</p>
     <div class="cds" id="cds"></div>
   </section>
 
@@ -352,6 +357,7 @@
     <div class="tw"><table class="dmg" id="dDmg"></table></div>
     <h3>細かい仕様</h3>
     <ul class="notes" id="dNotes"></ul>
+    <div id="dWing"></div>
   </div>
 </dialog>
 
@@ -364,7 +370,6 @@ const RARITY = {
   RARE: { label: "レア", color: "#55AAFF" },
   EPIC: { label: "エピック", color: "#C060FF" },
   LEGENDARY: { label: "レジェンダリー", color: "#FFAA00" },
-  SPECIAL: { label: "凍てつく魂で入手", color: "#55FFFF" },
 };
 const TIER_COLORS = { S: "var(--s)", A: "var(--a)", B: "var(--b)", C: "var(--c)" };
 const LEAGUE_NOTE = {
@@ -450,11 +455,11 @@ const WEAPONS = [
     ],
   },
   {
-    id: "soul", name: "凍てつく魂", rarity: "LEGENDARY", kind: "SPAI", title: "hulria_2",
-    tier: { normal: "A", hard: "A" },
+    id: "soul", name: "凍てつく魂", rarity: "LEGENDARY", kind: "SPAI", title: "hulria_2", wing: true,
+    tier: { normal: "S", hard: "S" },
     why: {
-      normal: "本体は追尾なしで細い弾の<b>9＋貫通5</b>で、盾で防がれ、外すと1.5秒動けない。単体では控えめだが、<b>使うたびに専用武器フローズンウイングが手に入る</b>のが本領。",
-      hard: "本体の氷塊は防具で約5.2まで減り、盾でも防がれる。それでも、防具も盾も貫通するフローズンウイングを25秒ごとに貯められるのが強み。",
+      normal: "氷塊（<b>9＋貫通5</b>）は盾で防がれ、外すと1.5秒動けないが、<b>使うたびにフローズンウイングが1つ手に入る</b>のが本領。翼はエリトラより少し速い滑空と羽ばたきで位置取りが自由になり、軌跡の雪が<b>防具・盾を貫通する凍結ダメージ</b>を与える。翼は1秒ごとに使い足せて時間が3秒ずつ伸びるので、貯めた分だけ長く飛べる。",
+      hard: "氷塊は防具で約5.2まで減り、盾でも防がれる。それでも25秒ごとに貯まるフローズンウイングの雪は<b>防具も盾も無視</b>して、ダイヤ相手でも0.7秒ごとに2が確実に入る。防具が固いガチリーグほど価値が上がる。",
     },
     tooltip: [
       ["g", "相手を貫く氷塊を撃ち出す（射程25）"], ["g", "1人目9・2人目5ダメージ、命中で凍えさせる"],
@@ -468,7 +473,7 @@ const WEAPONS = [
       ["軌道", "まっすぐ（重力・追尾なし）"],
       ["当たり判定", "相手の当たり判定＋0.2ブロック。最大2人まで貫通"],
       ["撃った後", "1.5秒間その場に固定（視点は自由、攻撃やアイテムは使える）"],
-      ["おまけ", "フローズンウイングを1つ入手"],
+      ["フローズンウイング", "使うたびに1つ入手（翼の性能は下にまとめています）"],
     ],
     dmg: { head: ["", "なし", "鉄一式", "ダイヤ一式"], rows: [["1人目", "9", "5.2", "2.6"], ["2人目", "5", "2.5", "1.2"]] },
     notes: [
@@ -592,17 +597,13 @@ const WEAPONS = [
       "浮上中にフローズンウイングを使うと、高い所から滑空を始められる",
     ],
   },
-  {
-    id: "frozen_wing", name: "フローズンウイング", rarity: "SPECIAL", kind: "専用武器",
-    tier: { normal: "S", hard: "S" },
-    why: {
-      normal: "<b>エリトラより少し速い滑空</b>と羽ばたきで位置取りが自由になり、軌跡の雪が<b>防具・盾を貫通する凍結ダメージ</b>を与える。全員が盾を持つ中で、盾で防げない数少ないダメージ源。1秒ごとに使い足せて時間が3秒ずつ伸びるので、貯めた分だけ長く飛べる。",
-      hard: "雪のダメージは防具も盾も無視するので、ダイヤ相手でも0.7秒ごとに2が確実に入る。防具が固いガチリーグほど価値が上がる。",
-    },
+];
+
+const WING = {
     tooltip: [
       ["g", "3秒間、氷の翼をまとう（展開中に使うと3秒加算）"], ["g", "スペースで羽ばたいて2ブロック上昇、エリトラより少し速く滑空"],
       ["g", "軌跡に舞う雪に触れた相手に0.7秒ごと凍結ダメージ2"],
-      ["sp"], ["d", "右クリックで発動（コロシアム内のみ）"], ["g", "クールダウン: 1秒"], ["q", "凍てつく魂の専用武器（使い切り・64個までスタック）"],
+      ["sp"], ["d", "右クリックで発動（コロシアム内のみ）"], ["g", "クールダウン: 1秒"], ["q", "凍てつく魂を使うたびに1つ入手（使い切り・64個までスタック）"],
     ],
     stats: [
       ["入手", "凍てつく魂を使うたびに1つ（25秒に1つ）"],
@@ -624,8 +625,7 @@ const WEAPONS = [
       "ガチで翼の展開中にキルしても、ダイヤへの昇格は正しく反映される",
       "落としても持ち主に戻る",
     ],
-  },
-];
+};
 
 const $ = (id) => document.getElementById(id);
 let league = "normal";
@@ -641,7 +641,8 @@ function tags(w) {
   const cd = cooldown(w);
   return (isNaN(cd) ? "" : `<span class="tag">CT ${cd}秒</span>`) +
     (w.line ? `<span class="tag">${esc(w.line)}</span>` : "") +
-    (w.title ? `<span class="tag lock">称号 ${esc(w.title)}</span>` : "");
+    (w.title ? `<span class="tag lock">称号 ${esc(w.title)}</span>` : "") +
+    (w.wing ? `<span class="tag wing">＋フローズンウイング</span>` : "");
 }
 
 function renderDrops() {
@@ -687,7 +688,24 @@ function renderRarities() {
   }).join("");
 }
 
+function tableHtml(rows) {
+  return rows.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("");
+}
+function dmgHtml(d) {
+  return `<tr>${d.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr>` +
+    d.rows.map((row) => `<tr>${row.map((c, i) => (i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join("")}</tr>`).join("");
+}
+function wingHtml() {
+  return `<section class="wing"><h3 class="wt"><img src="${ICONS.frozen_wing}" alt="">フローズンウイング<small>凍てつく魂を使うたびに1つ入手</small></h3>` +
+    `<div class="mc"><div class="t" style="color:#55FFFF">フローズンウイング</div>` +
+    WING.tooltip.map(([c, s]) => (c === "sp" ? '<div class="sp"></div>' : `<div class="${c}">${esc(s)}</div>`)).join("") + `</div>` +
+    `<h3>翼の性能</h3><div class="tw"><table class="wst">${tableHtml(WING.stats)}</table></div>` +
+    `<h3>翼のダメージ（防具別）</h3><div class="tw"><table class="dmg">${dmgHtml(WING.dmg)}</table></div>` +
+    `<h3>翼の細かい仕様</h3><ul class="notes">${WING.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></section>`;
+}
+
 function openDetail(id) {
+  if (id === "frozen_wing") id = "soul";
   const w = WEAPONS.find((x) => x.id === id);
   if (!w) return;
   const r = RARITY[w.rarity];
@@ -711,6 +729,7 @@ function openDetail(id) {
     `<tr>${w.dmg.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr>` +
     w.dmg.rows.map((row) => `<tr>${row.map((c, i) => (i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join("")}</tr>`).join("");
   $("dNotes").innerHTML = w.notes.map((n) => `<li>${esc(n)}</li>`).join("");
+  $("dWing").innerHTML = w.wing ? wingHtml() : "";
   const d = $("detail");
   if (!d.open) d.showModal();
   d.scrollTop = 0;
