@@ -13,7 +13,7 @@
     color-scheme: dark;
     --bg: #16171b; --panel: #1f2126; --panel-2: #282b32; --line: #353841;
     --text: #eceef2; --muted: #a3a9b7; --sky: #8cc4ff;
-    --s: #ff5b6e; --a: #ff9f43; --b: #ffd54a; --c: #6fd67a;
+    --sp: #ff4fd8; --s: #ff5b6e; --a: #ff9f43; --b: #ffd54a; --c: #6fd67a;
     --mc-gray: #aaaaaa; --mc-aqua: #55ffff; --mc-daqua: #00aaaa; --mc-red: #ff5555;
     --pixel: "DotGothic16", "Hiragino Sans", "Noto Sans JP", sans-serif;
   }
@@ -78,7 +78,7 @@
     display: grid; place-items: center; font-family: var(--pixel); font-size: 44px; color: #1b1c20;
     box-shadow: inset 4px 4px 0 rgba(255, 255, 255, .38), inset -4px -4px 0 rgba(0, 0, 0, .28);
   }
-  .label.s { background: var(--s); } .label.a { background: var(--a); } .label.b { background: var(--b); } .label.c { background: var(--c); }
+  .label.sp { background: var(--sp); } .label.s { background: var(--s); } .label.a { background: var(--a); } .label.b { background: var(--b); } .label.c { background: var(--c); }
   .items {
     display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 238px), 1fr)); gap: 8px; padding: 10px;
     background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
@@ -291,7 +291,7 @@
   </svg>
   <div class="title in">
     <h1>SPAI ティア表</h1>
-    <p>Minecraft 1.19.2 コロシアムPvP Mod<span class="ver">v1.14.0</span></p>
+    <p>Minecraft 1.19.2 コロシアムPvP Mod<span class="ver">v1.15.0</span></p>
   </div>
   <div class="drops" id="drops"></div>
 </header>
@@ -363,7 +363,7 @@
 
 <script>
 {
-const ICONS = {"clownfish": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB9UlEQVR4nO2VMUgjURCGv4hRAmlPhATirRaBC2Jhky1ED2yPYH2IcFWKI9VdYRGxs1VBGwUR6yB2snCCoJbKkTLZELgURpADF4IQeFdsdu+tWVd3N7KNf/XmwZt/5p/5efCOiBEL81gr5IR1XjyuBso1FKaAQWAgBahq2qGGHwQegVbICVVN23H7+pyL23EAvv7SX513+CUS67x4XI3J8czKN8TZJgB37bZN7heR74CrVFans99/8HevCECto5DPGIwWDwEwWg26D/cAnG5t+5JdhucIkqmPxMfGAPiAAcDj7jIA3YUS5fIqALu/O57kXnaNfASeChitBsme5FYcP1kD4OZg3zeZqqbRQMgq9BWgFXIinzHl5mSNx959LJVlBCCVNS+af15F+tSuUwmdo8+KANOurgpcNZMA5DMGMYuwh8tLk7ii1+3Zh7Fr5Dvg2EitkBPzGzt2LM8coLNQss/l8ipLyiQQzq59I4hn5zBKE2bwZd2+v2om4WCfil4HTOstKQgIZ9fIR9CngN090H24p2vJ3uverYswdnUUUNHrTCX+569JkoNTwkHZ1VGASZCQ/nX3ji34tasbIt+BQD+YX7t6KeD5F3jBj1298kQ+gsAKBLGrGwLtQHE6IX5+kuzaUZ6165sUYBUhx35IZUS+A+/4B2wnDhZvHOXCAAAAAElFTkSuQmCC", "dolphin": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABhklEQVR4nI2TTUsCURiFH8uCFhGDFpYjlRCIKGEgs2gREW2KSggXUUsjyFXboFXQP2jXPwnauRCpIYoQCkMyr4xTIxUIbaZFzTCTM9G7uV/vOfc5F24AnyoUj01rfnZ6FPDr6/M7ANg92EeOxlxm/zIoFI/NtKLQeeuyvbfVQ/SngSVOpJKu/bSieJq4DJzi+OQoALV6G4BEKukZp4fAKQao3t6xmMsBIMkTaFrLm8C63Sm2DMMhyV7PZbKs54s2RdDZHB4ft+e1ehv9xUAXwrUvyROg/iJw5rIyA4RDEiurC9xXLl1UY2MRm8JFoAuBX/mdBdfzRTOtKNyUy65GXQgSqSSvxkePSNNaLK1tAJhBAKPRdL2uLgRGo0n1Z914fvrO/tPrHIMAV2oFMTDFTbmMHI3ZzRaVHI3Zoiu1Qr0zAmoFgADA7PKhOTgqMSRHGI5Pk3198Mx70emn2/gm/WwbXJ+fBOxf5jSZ2dwBoKWWiGTmaakl3muPPWKbwGniefWvssQAX38mplv/RaxuAAAAAElFTkSuQmCC", "feather": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA8UlEQVR4nKWSsWrCUBSGv4izQ9YQKIkXdK+vUOjgKmiHLn2DPoDUPQ/h0BZcMwT6BiFZJcI1WUJWB1/gdkq4kattzFnv/b/zncOx/Ad61aBf/A5AFAaqt4EO6QSIwkAlaYYQbneDKAyUHqwtOhl8ff/gew5SljzP361/AaIwUMfDTp1OZwBse9SEbwJqRSFcpCzJi4rZ4xQh3NYSLdMh1fNKWQKQpFkT1vUBhqbu+rKSNMP3HADGk4V1+bcF0NXieE9eVKyWT613vbtxhM/tWuVFBXBV2wjYrN+a7r7nYNujP8NGg9oC4OX142rwJqBL/QLrZmN1vc52vQAAAABJRU5ErkJggg==", "soul": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABKUlEQVR4nH2TsW6EMBBEH8gCJzJdlIYyBRIfEH4+P5DUEVKKlDSn6846fAiJFNyQheJcgb2zMzu7m318L0s/LABc4gRAFYrtf0wzT95t922dARA8AOQWPKZ5C7LgMc0AtHWG4mO6J7BgBdmjJFUoNnDw0A8LMYGTbMmE9VEJBdZp64yY/tU4sQC8vjwDcDpft28LVHKBL3HCWZMUJLAtR0DrA4ATuGvKXaCO3D4C5ZuT63o8SpXjx1ZLqQP4/LntVAQP72+rWV+/e1ZgZ+rWBQt+xGpLvcQJ1zUlwa+AR2Bbqk3oBFISBVSh4KiuHxZO5yuwzkfXlOQaSctqmY+SBa5CQfCQW2bbHu3FsW22HLjvgmW0I6xjlelexLkCbM12/iXdLpX2IXj4A8J79GabWx4LAAAAAElFTkSuQmCC", "frozen_wing": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAApElEQVR4Xs2PzQ1AQBCFVaMYanJz1IAohaiAFhzdnHCTrLyVt5n9dWSSSZj3zTdk2e+qrHrFzotGt5y5vCkC3XyqcVXWEhozZEGRXDyup3FZ5pxLkSVAsOxPxwTMwcpcAzJ0AR6QRzwBfwHdTocnwIw5WE/AAB0TMHe/UAP1sJnlmIASvFsCQpAQkgCeKQfjLROiwIVSmVUEQ0AqM4UwBbzl39QNomtkHuxEmuIAAAAASUVORK5CYII=", "dark_metro": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAwklEQVR4XmNgoDWQEzL7L8qjBsbocngBSCMIS/LrgrGyqB1xhqBrRDYAryG4NKIbgNUQfBqxGQDioxhCyHaQYmRDYAGLYkCl/wYMQ2ChD8Mwi/z16jENsFNJ/b+q4jXcdFwaQWrsVNIwDQC5AKYAZghMI0gMoTkV0wUgDswFIEmYd0A2TUm7gKEZRKMYgG4ITAHMuSBDYJpBBnOwCGBPCzBDQC6AsNOgNkL8DMIgzRi2IwOYISCaoI24AMw2omykFAAAW7DptiL5F78AAAAASUVORK5CYII=", "rental_ressha": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABAUlEQVR4XqWSIQ/CMBCFJ1GEIBDTyM2BAYJHYNEkGIIFZgGL4Rcg+QmE4HE4lpDgCL8AAQRXeM1e2dqtWcIll/ba9767LnMcSyxaZcHU76xB03FYFZd5Ta65ILrxNPFkYo+0QnBJ8XXZVCacscY+E4KLvldUgDgkXgMCXcK87lTk4a7nKhPFeg0dclwv/SAAIAEQj7N47UfKwKQRGpgNwH3TlRAYAYA4y3hbtU1AOPXF+zBTEBjSjNCEgW8CMAEFfA6NOFPmbyNjAhScAJd8Djo9twPDjDUB0CEUcFxAaAa44RbS/wVCMIHcB1HH6M1ImI3u8SCEH83aMSvYLVfHf+MDTYJmXdWrknoAAAAASUVORK5CYII=", "nature_land": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAs0lEQVR4XmNgGLQgU17xPwyjyxEEIE333er+L2VnAGOSDQFpgGlu4mb97yoiCjcAp6sUktT+K5QagyVACkAaYRhmALLLkA2FGADUDMZAg0B8kAIYBvEt+PjBNmNzFcIAoGZxZ2m4BEgTDIPEQfLIhqIAmGYQRtYIk4N5EeZCrACmCWQDLLBgtiF7EdmVcABSCLMRPRphhsBciGEAsmYQwBeNWAG6AhAfppkoA7AB9GgcvAAAZo6THcnGYyEAAAAASUVORK5CYII=", "tomi_wind": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAsElEQVR4XmNgGL5Au2Dyf2SMLo8TbH35/f+P////r3v+DYzrTjz677/8DPGGgBTCDLn19TfcENsJ28BiIDl0PWDQcOrxfwm/PLBCmCYYBvFhBoLUoOsFA5DJIEmQc2GakDWCxEGGg9SALEPXzwBSBFIMUggzBIZhmkHeA6nD6Q1sfodpBvHxaoYBWDgguwSkGaQRq9PRAUgRyKkwQ0A0zO/oanECkG0wG0GGkaR56AEAjtECbYU62gIAAAAASUVORK5CYII="};
+const ICONS = {"clownfish": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB9UlEQVR4nO2VMUgjURCGv4hRAmlPhATirRaBC2Jhky1ED2yPYH2IcFWKI9VdYRGxs1VBGwUR6yB2snCCoJbKkTLZELgURpADF4IQeFdsdu+tWVd3N7KNf/XmwZt/5p/5efCOiBEL81gr5IR1XjyuBso1FKaAQWAgBahq2qGGHwQegVbICVVN23H7+pyL23EAvv7SX513+CUS67x4XI3J8czKN8TZJgB37bZN7heR74CrVFans99/8HevCECto5DPGIwWDwEwWg26D/cAnG5t+5JdhucIkqmPxMfGAPiAAcDj7jIA3YUS5fIqALu/O57kXnaNfASeChitBsme5FYcP1kD4OZg3zeZqqbRQMgq9BWgFXIinzHl5mSNx959LJVlBCCVNS+af15F+tSuUwmdo8+KANOurgpcNZMA5DMGMYuwh8tLk7ii1+3Zh7Fr5Dvg2EitkBPzGzt2LM8coLNQss/l8ipLyiQQzq59I4hn5zBKE2bwZd2+v2om4WCfil4HTOstKQgIZ9fIR9CngN090H24p2vJ3uverYswdnUUUNHrTCX+569JkoNTwkHZ1VGASZCQ/nX3ji34tasbIt+BQD+YX7t6KeD5F3jBj1298kQ+gsAKBLGrGwLtQHE6IX5+kuzaUZ6165sUYBUhx35IZUS+A+/4B2wnDhZvHOXCAAAAAElFTkSuQmCC", "dolphin": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABhklEQVR4nI2TTUsCURiFH8uCFhGDFpYjlRCIKGEgs2gREW2KSggXUUsjyFXboFXQP2jXPwnauRCpIYoQCkMyr4xTIxUIbaZFzTCTM9G7uV/vOfc5F24AnyoUj01rfnZ6FPDr6/M7ANg92EeOxlxm/zIoFI/NtKLQeeuyvbfVQ/SngSVOpJKu/bSieJq4DJzi+OQoALV6G4BEKukZp4fAKQao3t6xmMsBIMkTaFrLm8C63Sm2DMMhyV7PZbKs54s2RdDZHB4ft+e1ehv9xUAXwrUvyROg/iJw5rIyA4RDEiurC9xXLl1UY2MRm8JFoAuBX/mdBdfzRTOtKNyUy65GXQgSqSSvxkePSNNaLK1tAJhBAKPRdL2uLgRGo0n1Z914fvrO/tPrHIMAV2oFMTDFTbmMHI3ZzRaVHI3Zoiu1Qr0zAmoFgADA7PKhOTgqMSRHGI5Pk3198Mx70emn2/gm/WwbXJ+fBOxf5jSZ2dwBoKWWiGTmaakl3muPPWKbwGniefWvssQAX38mplv/RaxuAAAAAElFTkSuQmCC", "feather": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA8UlEQVR4nKWSsWrCUBSGv4izQ9YQKIkXdK+vUOjgKmiHLn2DPoDUPQ/h0BZcMwT6BiFZJcI1WUJWB1/gdkq4kattzFnv/b/zncOx/Ad61aBf/A5AFAaqt4EO6QSIwkAlaYYQbneDKAyUHqwtOhl8ff/gew5SljzP361/AaIwUMfDTp1OZwBse9SEbwJqRSFcpCzJi4rZ4xQh3NYSLdMh1fNKWQKQpFkT1vUBhqbu+rKSNMP3HADGk4V1+bcF0NXieE9eVKyWT613vbtxhM/tWuVFBXBV2wjYrN+a7r7nYNujP8NGg9oC4OX142rwJqBL/QLrZmN1vc52vQAAAABJRU5ErkJggg==", "soul": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABKUlEQVR4nH2TsW6EMBBEH8gCJzJdlIYyBRIfEH4+P5DUEVKKlDSn6846fAiJFNyQheJcgb2zMzu7m318L0s/LABc4gRAFYrtf0wzT95t922dARA8AOQWPKZ5C7LgMc0AtHWG4mO6J7BgBdmjJFUoNnDw0A8LMYGTbMmE9VEJBdZp64yY/tU4sQC8vjwDcDpft28LVHKBL3HCWZMUJLAtR0DrA4ATuGvKXaCO3D4C5ZuT63o8SpXjx1ZLqQP4/LntVAQP72+rWV+/e1ZgZ+rWBQt+xGpLvcQJ1zUlwa+AR2Bbqk3oBFISBVSh4KiuHxZO5yuwzkfXlOQaSctqmY+SBa5CQfCQW2bbHu3FsW22HLjvgmW0I6xjlelexLkCbM12/iXdLpX2IXj4A8J79GabWx4LAAAAAElFTkSuQmCC", "frozen_wing": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAApElEQVR4Xs2PzQ1AQBCFVaMYanJz1IAohaiAFhzdnHCTrLyVt5n9dWSSSZj3zTdk2e+qrHrFzotGt5y5vCkC3XyqcVXWEhozZEGRXDyup3FZ5pxLkSVAsOxPxwTMwcpcAzJ0AR6QRzwBfwHdTocnwIw5WE/AAB0TMHe/UAP1sJnlmIASvFsCQpAQkgCeKQfjLROiwIVSmVUEQ0AqM4UwBbzl39QNomtkHuxEmuIAAAAASUVORK5CYII=", "dark_metro": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAwklEQVR4XmNgoDWQEzL7L8qjBsbocngBSCMIS/LrgrGyqB1xhqBrRDYAryG4NKIbgNUQfBqxGQDioxhCyHaQYmRDYAGLYkCl/wYMQ2ChD8Mwi/z16jENsFNJ/b+q4jXcdFwaQWrsVNIwDQC5AKYAZghMI0gMoTkV0wUgDswFIEmYd0A2TUm7gKEZRKMYgG4ITAHMuSBDYJpBBnOwCGBPCzBDQC6AsNOgNkL8DMIgzRi2IwOYISCaoI24AMw2omykFAAAW7DptiL5F78AAAAASUVORK5CYII=", "rental_ressha": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABAUlEQVR4XqWSIQ/CMBCFJ1GEIBDTyM2BAYJHYNEkGIIFZgGL4Rcg+QmE4HE4lpDgCL8AAQRXeM1e2dqtWcIll/ba9767LnMcSyxaZcHU76xB03FYFZd5Ta65ILrxNPFkYo+0QnBJ8XXZVCacscY+E4KLvldUgDgkXgMCXcK87lTk4a7nKhPFeg0dclwv/SAAIAEQj7N47UfKwKQRGpgNwH3TlRAYAYA4y3hbtU1AOPXF+zBTEBjSjNCEgW8CMAEFfA6NOFPmbyNjAhScAJd8Djo9twPDjDUB0CEUcFxAaAa44RbS/wVCMIHcB1HH6M1ImI3u8SCEH83aMSvYLVfHf+MDTYJmXdWrknoAAAAASUVORK5CYII=", "nature_land": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAs0lEQVR4XmNgGLQgU17xPwyjyxEEIE333er+L2VnAGOSDQFpgGlu4mb97yoiCjcAp6sUktT+K5QagyVACkAaYRhmALLLkA2FGADUDMZAg0B8kAIYBvEt+PjBNmNzFcIAoGZxZ2m4BEgTDIPEQfLIhqIAmGYQRtYIk4N5EeZCrACmCWQDLLBgtiF7EdmVcABSCLMRPRphhsBciGEAsmYQwBeNWAG6AhAfppkoA7AB9GgcvAAAZo6THcnGYyEAAAAASUVORK5CYII=", "tomi_wind": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAsElEQVR4XmNgGL5Au2Dyf2SMLo8TbH35/f+P////r3v+DYzrTjz677/8DPGGgBTCDLn19TfcENsJ28BiIDl0PWDQcOrxfwm/PLBCmCYYBvFhBoLUoOsFA5DJIEmQc2GakDWCxEGGg9SALEPXzwBSBFIMUggzBIZhmkHeA6nD6Q1sfodpBvHxaoYBWDgguwSkGaQRq9PRAUgRyKkwQ0A0zO/oanECkG0wG0GGkaR56AEAjtECbYU62gIAAAAASUVORK5CYII=", "gensui": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABIklEQVR4nK2SvUrDcBTFf0mtpeImgg/gaCN06+LiGziYRTI79AV0EV2cfYAsIriIncShgx9JB5VCtQEVUhC6BCqWCBLN19/BpRpME/HO93fOuYcLOUa5uBbKqSGqbUvMrq4JACkrXD23ROgNYWYKz2hDqcD7c5+JrAKhO4RJGa9rEYcBBAF+38kuQFnC6z2CD3KxBMTELy5yFlat62LvrYjbMmG6QBx5vHZuGDQOpbEdqHVdaLUKrZ6PaRvcRw/wETE4OpBgTIk/4cv9jcT+ryeodV2sLy+kwqnOZ40rsbljisWVLZG2m1AdjX3SaXJ7vJ3q/O2E0dhZ4D/HTiRY0naFVqvQ7AaYtpHLWQZQ5uZ5csr524avVzZsizvHzg3/y3wCZ6ubME6O4PwAAAAASUVORK5CYII=", "chosuigeki": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADEAAAAxCAYAAABznEEcAAAFU0lEQVR4nM2aW0gcVxjH/2s3bY2pa1EEL2m0CyGmESUNvrjNi7UQVOyFPJRgFUup5KXYQIMtCUFpLg+NRGjwJVJbSgtiaM0aoVoaZLVUpCgsta0d1hA3gllbNzFq24Ttg3yTszPnO3Nxt+T/tDPfufx/M985Z87sAGlW5/S9RLr78KSrYZn504eeSUt/KW/U6sprS3fR31CU0n5T1pgd80alCmbbjTRfiyb8Bdls/OrwLCoOlrJxf0H2ttPMdeXma1HTlRdhrg7PmuqIMDJwtzCOK3VO30vIUkOP1xai8cKEso3X6yqUcacwtgvLcl6E6awtNNX5v2AsC9nJ+W9PVrPx8kATnm9oU/ahginL3YGjpU8rfbJBNzkvwpQHmkxxJzBluTtMcQ7GdHIgspkIhlfYjmZ/jiiNxOamcfePaWUZK5iP3jrExoLhFdPUrB8MRDZNV16EsWPeqFTCyC4swXjOD00m/OUH2YaC4RVXAKJUMHZAVJmRNRfcgqATIoysYiph3KSU6ClrLqj/ToIgzXn2sI37C7Klg1rsvL2jl413n2vDx5/zsKrxAAA/DPSbzkkhSCKMbJoVYWSdizDd58xXXoSxMt/d/SkAoLJ4lynmqe8eSQT8PrZySIuj6qUAG5dNhaKqCp7C1NLfbDwYXkH9gVw2TuZJLAQdyGBCWvyRIQHGjnmjRBjZmBNhjOZJlhAA8PuvUbTW7dePRQgAKM7LQk2givOO9o5eTHz2HhuvbrmEmmNH2fj86NdsDHAAQWqt2y+FIIkwssEswlS3XDLFRRg35kme80OTCdGoCEHau69I/y1CAMBi7D5mfvqN7aDm2FF8/+UAG38u/yEbA9TmAWBmcS15dgppcSkEae++IimE3qAAI0sZEcbK/GsvPAsAiMT/Zc2TTFNs3/AvysYvNlciqK3rxyIEsHWnNnL8bH2rtCHzJCOEaJ7kVbbIqN6/EwCSYERlrmoAkAQjrrAy3boZ2/phgCCV+rZmw5lFc8wSIjo+iKLDb0hj9f6dCPu8psFPylzVkLE0p2xfN8+IzKtk605ExwcBgIWh9YWDkcnK/NkrowCAD9+utWwrw3jiYnMlWzg6PojWM1+x8YDfhxKf+rrcuhlTApy9MqoD2JW0RwJ5v39GWolA+s68KY0TyEL8gX7u9pp6NrozewMAkJlfoiwnU4YqBVR3BdiCOZD3JBsv8Xlxe+2hEuDO7A0dwK28wKNcVj0IqkQg4dg/2zIjamN5wXbZpDER0uLstEnKKS1jY6q7YlcbywuOAABmTBAIrQdGEchqRD19ilpe3XBkzKie6/MAgN178kyxjKmRMbZiUFvHqQun2LjqrpCWVze2BdBzfV4H4OQFAAKpOvKytBCBdJ3scm3GqIbqEgBAH7PT7ep4BwAsAQBDOk2NjKG4qZEtTDCq56uQFldOEGSeE5l3IlfPTrRp4mDczHatx1uU8RcrdgOQjy1LiIX4A3YVFneAMtl5DLFrXiXv8nefeAAg/5UT7FsPWnmtHilSqYnopmWZyZ4THkC4EwSDpkYlzGLsvjJNAn6fowdBo5yYJ7Fvxdu+GJfCiJuggN9nWuDEVTukxfFnJHnccNtN2uzk52RylvBN53F7b8WNMsLIdnLiomh89Bga+zHp2Ahh3KnJIDjzJMsk72067AH4OwNYr/BuZWWeZHukEozxFY+ooLZuOWbsyK55kuPpJth+xBJGtk6ocp1kHLB2te3/sa3GjPev5L8DCnc9kXQ8s7jm2jwpZV8UEIwTiMsfvPt4fFFglDHNZBCpMk9K21c2BCNCOB2wj41ePX057d87/Qe4hWdhdli/5wAAAABJRU5ErkJggg=="};
 const RARITY = {
   COMMON: { label: "コモン", color: "#CFCFCF" },
   UNCOMMON: { label: "アンコモン", color: "#55FF55" },
@@ -371,7 +371,8 @@ const RARITY = {
   EPIC: { label: "エピック", color: "#C060FF" },
   LEGENDARY: { label: "レジェンダリー", color: "#FFAA00" },
 };
-const TIER_COLORS = { S: "var(--s)", A: "var(--a)", B: "var(--b)", C: "var(--c)" };
+const TIERS = ["S+", "S", "A", "B", "C"];
+const TIER_COLORS = { "S+": "var(--sp)", S: "var(--s)", A: "var(--a)", B: "var(--b)", C: "var(--c)" };
 const LEAGUE_NOTE = {
   normal: "防具なし ・ 石の剣と斧 ・ 左手に盾",
   hard: "鉄防具（キルでダイヤに昇格） ・ 鉄の剣と斧 ・ 左手に盾",
@@ -380,10 +381,10 @@ const LEAGUE_NOTE = {
 const WEAPONS = [
   {
     id: "clownfish", name: "クマノミイレブン", rarity: "COMMON", kind: "SPAI",
-    tier: { normal: "A", hard: "B" },
+    tier: { normal: "B", hard: "C" },
     why: {
-      normal: "<b>追尾する13.75ダメージ</b>を30秒ごとに誰でも当てられる。防具がないので1.25ダメージ×11がそのまま入る。盾で防がれても、相手は1.5秒間の連射を防ぐ間は攻撃できないので、斧で盾を割る・味方が回り込むきっかけになる。",
-      hard: "小さいダメージは防具で大きく減るため、<b>鉄一式で約5.8、ダイヤ一式で約2.9</b>まで落ちる。それでも30秒ごとに撃てる当てやすさで、斧を振る合間の削りとしては働く。",
+      normal: "<b>追尾する13.75ダメージ</b>を30秒ごとに誰でも当てられる。ただし全員が盾を持っているので、構えられると全部防がれる。盾を構えさせている間に斧で割る・回り込むきっかけ作りが主な役目で、ほかのSPAIが強くなった今は一段下。",
+      hard: "小さいダメージは防具で大きく減るため、<b>鉄一式で約5.8、ダイヤ一式で約2.9</b>まで落ちる。盾でも防がれるので、ガチリーグではいちばん活躍しにくい。",
     },
     tooltip: [
       ["g", "11匹のクマノミを連続で放つ"], ["g", "近くの相手を追尾し、1匹につき1.25ダメージ"], ["g", "最後の1匹だけ相手を吹き飛ばす"],
@@ -432,10 +433,10 @@ const WEAPONS = [
   },
   {
     id: "feather", name: "レモンフェザー", rarity: "UNCOMMON", kind: "SPAI",
-    tier: { normal: "B", hard: "B" },
+    tier: { normal: "C", hard: "B" },
     why: {
-      normal: "殴られた瞬間に<b>近くの相手全員へ鈍足II（5秒）</b>。操作不要で防御に強いが、ダメージはなく、近くに誰もいなくても発動してクールダウンを消費する。",
-      hard: "鈍足は防具の影響を受けないので、ノーマルと同じ評価。40秒ごとに追撃を断ち切って体勢を立て直せる。",
+      normal: "殴られた瞬間に<b>近くの相手全員へ鈍足II（5秒）</b>。操作不要だがダメージはなく、近くに誰もいなくても（矢や落下でも）発動してクールダウンを消費する。防具がなく短期決戦になるノーマルでは、守りだけの効果は物足りない。",
+      hard: "鈍足は防具の影響を受けず、戦いが長引くガチリーグでは、40秒ごとに追撃を断ち切って体勢を立て直せる価値が上がる。",
     },
     tooltip: [
       ["g", "ダメージを受けると自動で発動"], ["g", "半径3.3ブロック内の相手に鈍足II（5秒）"],
@@ -455,8 +456,8 @@ const WEAPONS = [
     ],
   },
   {
-    id: "soul", name: "凍てつく魂", rarity: "LEGENDARY", kind: "SPAI", title: "hulria_2", wing: true,
-    tier: { normal: "S", hard: "S" },
+    id: "soul", name: "凍てつく魂", rarity: "LEGENDARY", kind: "SPAI", title: "hulria_2", special: "frozen_wing",
+    tier: { normal: "S+", hard: "S+" },
     why: {
       normal: "氷塊（<b>9＋貫通5</b>）は盾で防がれ、外すと1.5秒動けないが、<b>使うたびにフローズンウイングが1つ手に入る</b>のが本領。翼はエリトラより少し速い滑空と羽ばたきで位置取りが自由になり、軌跡の雪が<b>防具・盾を貫通する凍結ダメージ</b>を与える。翼は1秒ごとに使い足せて時間が3秒ずつ伸びるので、貯めた分だけ長く飛べる。",
       hard: "氷塊は防具で約5.2まで減り、盾でも防がれる。それでも25秒ごとに貯まるフローズンウイングの雪は<b>防具も盾も無視</b>して、ダイヤ相手でも0.7秒ごとに2が確実に入る。防具が固いガチリーグほど価値が上がる。",
@@ -484,7 +485,7 @@ const WEAPONS = [
     ],
   },
   {
-    id: "dark_metro", name: "ダークメトロ", rarity: "UNCOMMON", kind: "SPAI", line: "白木メトロ代表", title: "metro_gold",
+    id: "dark_metro", name: "ダークメトロ", rarity: "EPIC", kind: "SPAI", line: "白木メトロ代表", title: "metro_gold",
     tier: { normal: "S", hard: "S" },
     why: {
       normal: "半径8ブロックの相手全員に<b>4ダメージ＋盲目＋ウィザーII（8秒）</b>。ウィザーで約8入り<b>合計約12</b>。盲目で相手は8秒間ダッシュできず周りも見えないので、その間に斧で仕留めやすい。",
@@ -520,14 +521,14 @@ const WEAPONS = [
     },
     tooltip: [
       ["g", "いちばん近い相手と持ち物を入れ替える（長急電鉄代表）"], ["g", "15秒後に返却。防具・左手も対象。相手の持ち物の並びはバラバラに"],
-      ["g", "SPAIとフローズンウイングは入れ替わらない"],
+      ["g", "SPAIと専用武器（フローズンウイング・超水撃）は入れ替わらない"],
       ["sp"], ["d", "右クリックで発動（コロシアム内のみ）"], ["g", "クールダウン: 30秒"],
     ],
     stats: [
       ["発動", "右クリック（コロシアム内のみ）"], ["クールダウン", "30秒（相手がいないときは消費しない）"],
       ["相手", "コロシアム内でいちばん近い相手（距離の制限なし）。レンタル中の人は選ばれない"],
       ["入れ替わる物", "インベントリ全部・防具4か所・左手（同じ枠どうしで交換）"],
-      ["入れ替わらない物", "SPAI、フローズンウイング（展開中の翼を含む）。これらが入っている枠は、その枠ごとそのまま"],
+      ["入れ替わらない物", "SPAI、専用武器（フローズンウイング・展開中の翼・超水撃）。これらが入っている枠は、その枠ごとそのまま"],
       ["シャッフル", "相手に渡った持ち物は、ホットバーを含むインベントリ36枠の中で並びがランダムになる（防具・左手はそのまま）"],
       ["時間", "15秒後に、相手の並びを元に戻してから、その時に持っている物どうしをもう一度入れ替えて返却"],
     ],
@@ -542,18 +543,18 @@ const WEAPONS = [
   },
   {
     id: "nature_land", name: "ネイチャーランド", rarity: "RARE", kind: "SPAI", line: "科山鉄道代表",
-    tier: { normal: "A", hard: "A" },
+    tier: { normal: "A", hard: "S" },
     why: {
       normal: "周りに<b>スイートベリーの茂みを最大45株</b>、<b>範囲内の相手の足元にも必ず</b>生やし、自分だけ無傷で戦える陣地を作る。相手は茂みの中で鈍足IV（−60%）になり、0.5秒ごとに1.5ダメージ。",
-      hard: "トゲのダメージは<b>防具も盾も貫通</b>するので、ダイヤ相手でも減らない。陣地から離れて弓で戦われると効果が薄い。",
+      hard: "トゲのダメージは<b>防具も盾も貫通</b>するので、ダイヤ相手でも減らない。防具で他の攻撃が通りにくいガチリーグでは、鈍足IVで閉じ込めて確実に削れるこの陣地がとくに強い。35秒ごとに張り直せる。",
     },
     tooltip: [
       ["g", "周囲8ブロックにスイートベリーを大量発生（科山鉄道代表）"], ["g", "触れた相手に鈍足IVと0.5秒ごと1.5ダメージ（防具無視）"],
       ["g", "範囲内の相手の足元にも生える。自分には無害。12秒で枯れる"],
-      ["sp"], ["d", "右クリックで発動（コロシアム内のみ）"], ["g", "クールダウン: 40秒"],
+      ["sp"], ["d", "右クリックで発動（コロシアム内のみ）"], ["g", "クールダウン: 35秒"],
     ],
     stats: [
-      ["発動", "右クリック（コロシアム内のみ）"], ["クールダウン", "40秒"],
+      ["発動", "右クリック（コロシアム内のみ）"], ["クールダウン", "35秒"],
       ["範囲", "自分を中心に半径8ブロック、最大45株（地面の上の空いている所だけ。高さは足元の±2〜3ブロック）"],
       ["相手の足元", "範囲内にいる相手の足元には必ず1株生える（空いていれば）"],
       ["持続", "12秒で枯れて消える"],
@@ -597,9 +598,36 @@ const WEAPONS = [
       "浮上中にフローズンウイングを使うと、高い所から滑空を始められる",
     ],
   },
+  {
+    id: "gensui", name: "薥棘の眩翠", rarity: "EPIC", kind: "SPAI", special: "chosuigeki",
+    tier: { normal: "S", hard: "A" },
+    why: {
+      normal: "半径6ブロックのフィールドに10秒間いる間、<b>自分の与えるダメージがすべて1.3倍</b>（斧の9が11.7に）。さらに使うたびに<b>超水撃（前方12ブロック・8ダメージ、フィールド内なら10.4）</b>が手に入り、25秒ごとに貯められる。フィールドは置き型なので、相手を寄せて中で戦えるかが鍵。",
+      hard: "1.3倍は防具で減った後のダメージにもほぼそのまま効くが、防具で戦いが長引くぶん、10秒の間に倒しきるのは難しい。超水撃も鉄一式で約4.5まで減り、盾で防がれる。",
+    },
+    tooltip: [
+      ["g", "足元に半径6ブロックの眩翠のフィールドを10秒間展開"], ["g", "フィールドの中にいる間、自分の与えるダメージが1.3倍"],
+      ["g", "使うたびに専用武器「超水撃」を1つ入手"],
+      ["sp"], ["d", "右クリックで発動（コロシアム内のみ）"], ["g", "クールダウン: 25秒"],
+    ],
+    stats: [
+      ["発動", "右クリック（コロシアム内のみ）"], ["クールダウン", "25秒"],
+      ["フィールド", "使った場所を中心に半径6ブロック（上下も6ブロックまで）・10秒間。地面に緑の輪が出る"],
+      ["効果", "使い手がフィールドの中にいる間、相手に与えるダメージがすべて1.3倍（剣・斧・弓・ほかの技・超水撃も）"],
+      ["超水撃", "使うたびに1つ入手（超水撃の性能は下にまとめています）"],
+    ],
+    dmg: { head: ["", "なし", "鉄一式", "ダイヤ一式"], rows: [["斧（9）", "9", "5.2", "2.6"], ["斧（9）× 1.3", "11.7", "7.4", "3.7"]] },
+    notes: [
+      "強くなるのは使い手だけ。フィールドに入った相手は強くならない",
+      "フィールドは使った場所に残る。使い手が外に出ると1.3倍にならない（アクションバーに「フィールドの外」と出る）",
+      "使い手が脱落するとフィールドは消える",
+    ],
+  },
 ];
 
-const WING = {
+const SPECIALS = {
+  frozen_wing: {
+    name: "フローズンウイング", color: "#55FFFF", from: "凍てつく魂",
     tooltip: [
       ["g", "3秒間、氷の翼をまとう（展開中に使うと3秒加算）"], ["g", "スペースで羽ばたいて2ブロック上昇、エリトラより少し速く滑空"],
       ["g", "軌跡に舞う雪に触れた相手に0.7秒ごと凍結ダメージ2"],
@@ -625,6 +653,29 @@ const WING = {
       "ガチで翼の展開中にキルしても、ダイヤへの昇格は正しく反映される",
       "落としても持ち主に戻る",
     ],
+  },
+  chosuigeki: {
+    name: "超水撃", color: "#7FD4FF", from: "薥棘の眩翠",
+    tooltip: [
+      ["g", "前方12ブロックへ強い水を噴射し、当たった相手に8ダメージ"], ["g", "相手を押し流す（盾で防がれるとダメージなし）"],
+      ["sp"], ["d", "右クリックで発動（コロシアム内のみ）"], ["g", "クールダウン: なし"], ["q", "薥棘の眩翠を使うたびに1つ入手（使い切り・64個までスタック）"],
+    ],
+    stats: [
+      ["入手", "薥棘の眩翠を使うたびに1つ（25秒に1つ）"],
+      ["使用", "右クリック（コロシアム内のみ） ・ 使い切り ・ 64個までスタック"],
+      ["クールダウン", "なし（貯めた分を続けて撃てる）"],
+      ["射程", "前方12ブロック（ブロックに当たるとそこまで）"],
+      ["水の太さ", "手元で半径0.8ブロック、12ブロック先で約1.5ブロック。何人でも当たる"],
+      ["押し流し", "向いている方向へ押し流し、少し浮かせる"],
+    ],
+    dmg: { head: ["", "なし", "鉄一式", "ダイヤ一式"], rows: [["超水撃", "8", "4.5", "2.2"], ["眩翠のフィールド内", "10.4", "6.3", "3.2"]] },
+    notes: [
+      "盾で防がれるとダメージは入らないが、押し流しは入る（撃った側は押し返されない）",
+      "続けて撃っても、相手の無敵時間（0.5秒）の間は2発目のダメージがほとんど入らない",
+      "燃えている相手に当てると火が消える",
+      "落としても持ち主に戻る。レンタルレッシャでも入れ替わらない",
+    ],
+  },
 };
 
 const $ = (id) => document.getElementById(id);
@@ -642,7 +693,7 @@ function tags(w) {
   return (isNaN(cd) ? "" : `<span class="tag">CT ${cd}秒</span>`) +
     (w.line ? `<span class="tag">${esc(w.line)}</span>` : "") +
     (w.title ? `<span class="tag lock">称号 ${esc(w.title)}</span>` : "") +
-    (w.wing ? `<span class="tag wing">専用武器</span>` : "");
+    (w.special ? `<span class="tag wing">専用武器</span>` : "");
 }
 
 function renderDrops() {
@@ -657,7 +708,7 @@ function renderDrops() {
 function renderTiers() {
   $("leagueNote").textContent = LEAGUE_NOTE[league];
   document.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.league === league)));
-  $("tiers").innerHTML = ["S", "A", "B", "C"].map((t) => {
+  $("tiers").innerHTML = TIERS.map((t) => {
     const list = WEAPONS.filter((w) => w.tier[league] === t);
     const items = list.length ? list.map((w) => {
       const r = RARITY[w.rarity];
@@ -666,7 +717,7 @@ function renderTiers() {
         `<span><span class="nm" style="color:${r.color}">${esc(w.name)}</span>` +
         `<span class="sub">${esc(w.kind)} ・ ${esc(r.label)}</span><span class="tags">${tags(w)}</span></span></button>`;
     }).join("") : '<span class="empty">該当なし</span>';
-    return `<div class="row"><div class="label ${t.toLowerCase()}" role="img" aria-label="${t}ティア">${t}</div><div class="items">${items}</div></div>`;
+    return `<div class="row"><div class="label ${t === "S+" ? "sp" : t.toLowerCase()}" role="img" aria-label="${t}ティア">${t}</div><div class="items">${items}</div></div>`;
   }).join("");
 }
 
@@ -695,17 +746,19 @@ function dmgHtml(d) {
   return `<tr>${d.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr>` +
     d.rows.map((row) => `<tr>${row.map((c, i) => (i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join("")}</tr>`).join("");
 }
-function wingHtml() {
-  return `<section class="wing"><h3 class="wt"><img src="${ICONS.frozen_wing}" alt="">フローズンウイング<small>凍てつく魂を使うたびに1つ入手</small></h3>` +
-    `<div class="mc"><div class="t" style="color:#55FFFF">フローズンウイング</div>` +
-    WING.tooltip.map(([c, s]) => (c === "sp" ? '<div class="sp"></div>' : `<div class="${c}">${esc(s)}</div>`)).join("") + `</div>` +
-    `<h3>翼の性能</h3><div class="tw"><table class="wst">${tableHtml(WING.stats)}</table></div>` +
-    `<h3>翼のダメージ（防具別）</h3><div class="tw"><table class="dmg">${dmgHtml(WING.dmg)}</table></div>` +
-    `<h3>翼の細かい仕様</h3><ul class="notes">${WING.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></section>`;
+function specialHtml(id) {
+  const x = SPECIALS[id];
+  return `<section class="wing"><h3 class="wt"><img src="${ICONS[id]}" alt="">${esc(x.name)}<small>専用武器 ・ ${esc(x.from)}を使うたびに1つ入手</small></h3>` +
+    `<div class="mc"><div class="t" style="color:${x.color}">${esc(x.name)}</div>` +
+    x.tooltip.map(([c, s]) => (c === "sp" ? '<div class="sp"></div>' : `<div class="${c}">${esc(s)}</div>`)).join("") + `</div>` +
+    `<h3>${esc(x.name)}の性能</h3><div class="tw"><table class="wst">${tableHtml(x.stats)}</table></div>` +
+    `<h3>${esc(x.name)}のダメージ（防具別）</h3><div class="tw"><table class="dmg">${dmgHtml(x.dmg)}</table></div>` +
+    `<h3>${esc(x.name)}の細かい仕様</h3><ul class="notes">${x.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></section>`;
 }
 
 function openDetail(id) {
   if (id === "frozen_wing") id = "soul";
+  if (id === "chosuigeki") id = "gensui";
   const w = WEAPONS.find((x) => x.id === id);
   if (!w) return;
   const r = RARITY[w.rarity];
@@ -729,7 +782,7 @@ function openDetail(id) {
     `<tr>${w.dmg.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr>` +
     w.dmg.rows.map((row) => `<tr>${row.map((c, i) => (i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join("")}</tr>`).join("");
   $("dNotes").innerHTML = w.notes.map((n) => `<li>${esc(n)}</li>`).join("");
-  $("dWing").innerHTML = w.wing ? wingHtml() : "";
+  $("dWing").innerHTML = w.special ? specialHtml(w.special) : "";
   const d = $("detail");
   if (!d.open) d.showModal();
   d.scrollTop = 0;
