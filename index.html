@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPAI ティア表</title>
+<meta name="description" content="Minecraft 1.19.2 コロシアムPvP用Mod「SPAI」の必殺技・専用武器のティア表と詳細仕様">
+<style>
+  :root {
+    --bg: #14161c; --panel: #1c1f27; --panel-2: #242833; --line: #313644;
+    --text: #e8eaf0; --muted: #9aa1b2; --accent: #7fd3ff;
+    --s: #ff5b6e; --a: #ff9f43; --b: #ffd54a; --c: #6fd67a;
+    --mc-gray: #aaaaaa; --mc-aqua: #55ffff; --mc-daqua: #00aaaa; --mc-red: #ff5555;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", system-ui, sans-serif;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+  header h1 { margin: 0; font-size: 28px; letter-spacing: .02em; }
+  header p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 28px 0 14px; }
+  .seg { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+  .seg button {
+    appearance: none; border: 0; background: transparent; color: var(--muted);
+    font: inherit; font-size: 14px; padding: 7px 16px; border-radius: 7px; cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] { background: var(--panel-2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+  .seg button:focus-visible, .tile:focus-visible, .close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .league-note { color: var(--muted); font-size: 13px; }
+
+  .tiers { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); }
+  .row { display: grid; grid-template-columns: 84px 1fr; min-height: 104px; border-top: 1px solid var(--line); }
+  .row:first-child { border-top: 0; }
+  .label { display: grid; place-items: center; font-size: 34px; font-weight: 800; color: #15171d; }
+  .label.s { background: var(--s); } .label.a { background: var(--a); } .label.b { background: var(--b); } .label.c { background: var(--c); }
+  .items { display: flex; flex-wrap: wrap; gap: 10px; padding: 12px; align-items: center; }
+  .empty { color: #5d6476; font-size: 13px; padding-left: 4px; }
+  .tile {
+    appearance: none; font: inherit; color: inherit; cursor: pointer;
+    display: grid; grid-template-columns: 48px auto; gap: 10px; align-items: center;
+    background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 8px 14px 8px 8px; text-align: left; min-width: 210px;
+    transition: transform .12s ease, border-color .12s ease, background .12s ease;
+  }
+  .tile:hover { transform: translateY(-2px); border-color: #4a5266; background: #2a2f3b; }
+  .tile img { width: 48px; height: 48px; image-rendering: pixelated; background: #11131a; border-radius: 6px; padding: 4px; }
+  .tile .nm { font-weight: 700; font-size: 15px; }
+  .tile .sub { font-size: 12px; color: var(--muted); }
+  .legend { margin-top: 14px; color: var(--muted); font-size: 13px; }
+
+  dialog {
+    width: min(720px, calc(100vw - 24px)); max-height: calc(100vh - 32px);
+    background: var(--panel); color: var(--text); border: 1px solid var(--line);
+    border-radius: 14px; padding: 0; overflow: auto;
+  }
+  dialog::backdrop { background: rgba(5, 6, 10, .72); }
+  .dhead { display: grid; grid-template-columns: 72px 1fr auto; gap: 16px; align-items: center; padding: 20px 20px 4px; }
+  .dhead img { width: 72px; height: 72px; image-rendering: pixelated; background: #11131a; border-radius: 10px; padding: 6px; }
+  .dhead h2 { margin: 0; font-size: 22px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .chip { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); color: var(--muted); }
+  .chip.tier { color: #15171d; font-weight: 800; border: 0; }
+  .close {
+    appearance: none; border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+    width: 36px; height: 36px; border-radius: 9px; font-size: 18px; cursor: pointer; align-self: start;
+  }
+  .dbody { padding: 8px 20px 22px; }
+  .dbody h3 { font-size: 13px; letter-spacing: .06em; color: var(--muted); margin: 22px 0 8px; font-weight: 600; }
+
+  /* ゲーム内ツールチップ風 */
+  .mc {
+    display: inline-block; max-width: 100%;
+    background: rgba(16, 0, 16, .94); border: 2px solid #25025a; outline: 2px solid rgba(16, 0, 16, .94);
+    box-shadow: inset 0 0 0 1px #5000ff55; padding: 8px 12px; border-radius: 2px;
+    font-family: "Minecraft", "DotGothic16", ui-monospace, "Hiragino Sans", monospace; font-size: 14px; line-height: 1.55;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, .55);
+  }
+  .mc .t { font-size: 15px; margin-bottom: 2px; }
+  .mc .g { color: var(--mc-gray); } .mc .d { color: var(--mc-daqua); } .mc .r { color: var(--mc-red); } .mc .q { color: var(--mc-aqua); }
+  .mc .sp { height: .8em; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; width: 34%; }
+  .dmg th, .dmg td { text-align: right; width: auto; }
+  .dmg th:first-child, .dmg td:first-child { text-align: left; }
+  .dmg td { font-variant-numeric: tabular-nums; }
+  ul.notes { margin: 0; padding-left: 1.2em; font-size: 14px; }
+  ul.notes li { margin: 3px 0; }
+  .why { font-size: 14px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+  .why b { color: var(--text); }
+  footer { margin-top: 36px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 560px) {
+    .row { grid-template-columns: 56px 1fr; }
+    .label { font-size: 26px; }
+    .tile { min-width: 0; width: 100%; }
+    .dhead { grid-template-columns: 56px 1fr auto; }
+    .dhead img { width: 56px; height: 56px; }
+    th { width: 42%; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tile { transition: none; } .tile:hover { transform: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>SPAI ティア表</h1>
+    <p>Minecraft 1.19.2 コロシアムPvP Mod「SPAI」 ・ v1.5.0 時点 ・ 武器を押すと説明と細かい仕様が開きます</p>
+  </header>
+
+  <div class="bar">
+    <div class="seg" role="group" aria-label="リーグ">
+      <button type="button" data-league="normal" aria-pressed="true">ノーマルリーグ</button>
+      <button type="button" data-league="hard" aria-pressed="false">ガチリーグ</button>
+    </div>
+    <div class="league-note" id="leagueNote"></div>
+  </div>
+
+  <div class="tiers" id="tiers"></div>
+  <p class="legend">ティアは数値（ダメージ・射程・クールダウン・扱いやすさ）からの目安で、実戦のデータではありません。レアリティ（名前の色）は強さではなく、扱いの難しさと入手の難しさを表します。</p>
+
+  <footer>
+    ダメージは体力20（ハート10個）に対する値です。防具の軽減はバニラ1.19.2の計算式（鉄一式＝防御15、ダイヤ一式＝防御20・タフネス8）。<br>
+    共通の配布：弓・矢16・ステーキ8・即時回復IIのスプラッシュ2・選択中のSPAI。ノーマル＝石の剣と斧、ガチ＝鉄の剣と斧＋鉄防具（キルごとに1部位ずつダイヤへ）。
+  </footer>
+</div>
+
+<dialog id="detail" aria-labelledby="dName">
+  <div class="dhead">
+    <img id="dIcon" alt="">
+    <div>
+      <h2 id="dName"></h2>
+      <div class="chips" id="dChips"></div>
+    </div>
+    <button class="close" type="button" aria-label="閉じる" id="dClose">✕</button>
+  </div>
+  <div class="dbody">
+    <h3>ゲーム内の説明</h3>
+    <div class="mc" id="dTooltip"></div>
+    <h3>このティアの理由</h3>
+    <div class="why" id="dWhy"></div>
+    <h3>基本性能</h3>
+    <table id="dStats"></table>
+    <h3>ダメージ（防具別）</h3>
+    <table class="dmg" id="dDmg"></table>
+    <h3>細かい仕様</h3>
+    <ul class="notes" id="dNotes"></ul>
+  </div>
+</dialog>
+
+<script>
+const ICONS = {"clownfish": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB9UlEQVR4nO2VMUgjURCGv4hRAmlPhATirRaBC2Jhky1ED2yPYH2IcFWKI9VdYRGxs1VBGwUR6yB2snCCoJbKkTLZELgURpADF4IQeFdsdu+tWVd3N7KNf/XmwZt/5p/5efCOiBEL81gr5IR1XjyuBso1FKaAQWAgBahq2qGGHwQegVbICVVN23H7+pyL23EAvv7SX513+CUS67x4XI3J8czKN8TZJgB37bZN7heR74CrVFans99/8HevCECto5DPGIwWDwEwWg26D/cAnG5t+5JdhucIkqmPxMfGAPiAAcDj7jIA3YUS5fIqALu/O57kXnaNfASeChitBsme5FYcP1kD4OZg3zeZqqbRQMgq9BWgFXIinzHl5mSNx959LJVlBCCVNS+af15F+tSuUwmdo8+KANOurgpcNZMA5DMGMYuwh8tLk7ii1+3Zh7Fr5Dvg2EitkBPzGzt2LM8coLNQss/l8ipLyiQQzq59I4hn5zBKE2bwZd2+v2om4WCfil4HTOstKQgIZ9fIR9CngN090H24p2vJ3uverYswdnUUUNHrTCX+569JkoNTwkHZ1VGASZCQ/nX3ji34tasbIt+BQD+YX7t6KeD5F3jBj1298kQ+gsAKBLGrGwLtQHE6IX5+kuzaUZ6165sUYBUhx35IZUS+A+/4B2wnDhZvHOXCAAAAAElFTkSuQmCC", "dolphin": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABhklEQVR4nI2TTUsCURiFH8uCFhGDFpYjlRCIKGEgs2gREW2KSggXUUsjyFXboFXQP2jXPwnauRCpIYoQCkMyr4xTIxUIbaZFzTCTM9G7uV/vOfc5F24AnyoUj01rfnZ6FPDr6/M7ANg92EeOxlxm/zIoFI/NtKLQeeuyvbfVQ/SngSVOpJKu/bSieJq4DJzi+OQoALV6G4BEKukZp4fAKQao3t6xmMsBIMkTaFrLm8C63Sm2DMMhyV7PZbKs54s2RdDZHB4ft+e1ehv9xUAXwrUvyROg/iJw5rIyA4RDEiurC9xXLl1UY2MRm8JFoAuBX/mdBdfzRTOtKNyUy65GXQgSqSSvxkePSNNaLK1tAJhBAKPRdL2uLgRGo0n1Z914fvrO/tPrHIMAV2oFMTDFTbmMHI3ZzRaVHI3Zoiu1Qr0zAmoFgADA7PKhOTgqMSRHGI5Pk3198Mx70emn2/gm/WwbXJ+fBOxf5jSZ2dwBoKWWiGTmaakl3muPPWKbwGniefWvssQAX38mplv/RaxuAAAAAElFTkSuQmCC", "feather": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA8UlEQVR4nKWSsWrCUBSGv4izQ9YQKIkXdK+vUOjgKmiHLn2DPoDUPQ/h0BZcMwT6BiFZJcI1WUJWB1/gdkq4kattzFnv/b/zncOx/Ad61aBf/A5AFAaqt4EO6QSIwkAlaYYQbneDKAyUHqwtOhl8ff/gew5SljzP361/AaIwUMfDTp1OZwBse9SEbwJqRSFcpCzJi4rZ4xQh3NYSLdMh1fNKWQKQpFkT1vUBhqbu+rKSNMP3HADGk4V1+bcF0NXieE9eVKyWT613vbtxhM/tWuVFBXBV2wjYrN+a7r7nYNujP8NGg9oC4OX142rwJqBL/QLrZmN1vc52vQAAAABJRU5ErkJggg==", "soul": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABKUlEQVR4nH2TsW6EMBBEH8gCJzJdlIYyBRIfEH4+P5DUEVKKlDSn6846fAiJFNyQheJcgb2zMzu7m318L0s/LABc4gRAFYrtf0wzT95t922dARA8AOQWPKZ5C7LgMc0AtHWG4mO6J7BgBdmjJFUoNnDw0A8LMYGTbMmE9VEJBdZp64yY/tU4sQC8vjwDcDpft28LVHKBL3HCWZMUJLAtR0DrA4ATuGvKXaCO3D4C5ZuT63o8SpXjx1ZLqQP4/LntVAQP72+rWV+/e1ZgZ+rWBQt+xGpLvcQJ1zUlwa+AR2Bbqk3oBFISBVSh4KiuHxZO5yuwzkfXlOQaSctqmY+SBa5CQfCQW2bbHu3FsW22HLjvgmW0I6xjlelexLkCbM12/iXdLpX2IXj4A8J79GabWx4LAAAAAElFTkSuQmCC", "frozen_wing": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAApElEQVR4Xs2PzQ1AQBCFVaMYanJz1IAohaiAFhzdnHCTrLyVt5n9dWSSSZj3zTdk2e+qrHrFzotGt5y5vCkC3XyqcVXWEhozZEGRXDyup3FZ5pxLkSVAsOxPxwTMwcpcAzJ0AR6QRzwBfwHdTocnwIw5WE/AAB0TMHe/UAP1sJnlmIASvFsCQpAQkgCeKQfjLROiwIVSmVUEQ0AqM4UwBbzl39QNomtkHuxEmuIAAAAASUVORK5CYII="};
+const RARITY = {
+  COMMON: { label: "コモン", color: "#CFCFCF" },
+  UNCOMMON: { label: "アンコモン", color: "#55FF55" },
+  LEGENDARY: { label: "レジェンダリー", color: "#FFAA00" },
+  SPECIAL: { label: "凍てつく魂で入手", color: "#55FFFF" },
+};
+const TIER_COLORS = { S: "var(--s)", A: "var(--a)", B: "var(--b)", C: "var(--c)" };
+const LEAGUE_NOTE = {
+  normal: "防具なし ・ 石の剣と斧",
+  hard: "鉄防具（キルでダイヤに昇格） ・ 鉄の剣と斧",
+};
+
+const WEAPONS = [
+  {
+    id: "clownfish", name: "クマノミイレブン", rarity: "COMMON", kind: "SPAI",
+    tier: { normal: "A", hard: "C" },
+    why: {
+      normal: "<b>追尾する11ダメージ</b>を誰でも当てられる。防具がないので1ダメージ×11がそのまま入り、最後の1匹のノックバックで追撃にもつなげやすい。",
+      hard: "1ダメージの攻撃は防具で大きく減るため、<b>鉄一式で約4.6、ダイヤ一式で約2.3</b>まで落ちる。当てやすさは変わらないが見返りが小さい。",
+    },
+    tooltip: [
+      ["g", "11匹のクマノミを連続で放つ"], ["g", "近くの相手を追尾し、1匹につき1ダメージ"], ["g", "最後の1匹だけ相手を吹き飛ばす"],
+      ["sp"], ["d", "右クリックで発動（コロシアム内のみ）"], ["g", "クールダウン: 45秒"],
+    ],
+    stats: [
+      ["発動", "右クリック（コロシアム内のみ）"], ["クールダウン", "45秒"],
+      ["弾数・間隔", "11匹 ・ 0.15秒おき（約1.5秒で撃ち切る）"],
+      ["弾速・射程", "秒速13ブロック ・ 12ブロック"],
+      ["追尾", "前方8ブロック以内で一番近い相手へ、毎tick 38%ずつ向きを寄せる"],
+      ["当たり判定", "相手の当たり判定＋0.13ブロック"],
+    ],
+    dmg: { head: ["", "なし", "鉄一式", "ダイヤ一式"], rows: [["1匹", "1", "0.42", "0.21"], ["11匹すべて", "11", "4.6", "2.3"]] },
+    notes: [
+      "1匹ごとに相手の無敵時間を無視するので、全弾が入る",
+      "ノックバックは最後（11匹目）の1匹だけ。それ以外は相手を押さない",
+      "飛び道具扱い。盾で防がれるが、撃った側が押し返されることはない",
+      "ブロックに当たると消える",
+    ],
+  },
+  {
+    id: "dolphin", name: "イルルンアタック", rarity: "COMMON", kind: "SPAI",
+    tier: { normal: "S", hard: "A" },
+    why: {
+      normal: "<b>体力の6割（12）を一撃</b>。秒速17ブロックで突進中も向きで曲がれるので当てやすく、外しても約25ブロック移動できて逃げにも使える。",
+      hard: "鉄一式でも約7.7と、他のSPAIより防具の影響を受けにくい。突進中も曲がれる当てやすさと、移動技としての便利さはそのまま。",
+    },
+    tooltip: [
+      ["g", "向いている方向へ約25ブロック突進する"], ["g", "最初に当たった相手に12ダメージ＋ノックバック"], ["g", "壁にぶつかると止まる"],
+      ["sp"], ["d", "右クリックで発動（コロシアム内のみ）"], ["g", "クールダウン: 50秒"],
+    ],
+    stats: [
+      ["発動", "右クリック（コロシアム内のみ）"], ["クールダウン", "50秒"],
+      ["突進", "秒速17ブロック ・ 最大1.5秒（約25ブロック）"],
+      ["操作", "突進中も視点の向きで曲がれる（上下にも進む）"],
+      ["当たり判定", "自分の体の幅で、通り道にいた最初の相手1人"],
+      ["ノックバック", "通常のノックバック＋突進方向へ追加で0.6"],
+    ],
+    dmg: { head: ["", "なし", "鉄一式", "ダイヤ一式"], rows: [["命中", "12", "7.7", "3.8"]] },
+    notes: [
+      "壁・床・天井に当たって進めなくなると止まる。コロシアムの端でも止まる",
+      "突進中は落下ダメージを受けない",
+      "剣と同じ扱いなので、盾で防がれる（防がれると突進は終わる）",
+      "相手に当たった時点で突進は終わる",
+    ],
+  },
+  {
+    id: "feather", name: "レモンフェザー", rarity: "UNCOMMON", kind: "SPAI",
+    tier: { normal: "B", hard: "B" },
+    why: {
+      normal: "殴られた瞬間に<b>近くの相手全員へ鈍足II（5秒）</b>。操作不要で防御に強いが、ダメージはなく、近くに誰もいなくても発動してクールダウンを消費する。",
+      hard: "鈍足は防具の影響を受けないので、ノーマルと同じ評価。追撃を断ち切って体勢を立て直す用途。",
+    },
+    tooltip: [
+      ["g", "ダメージを受けると自動で発動"], ["g", "半径3.3ブロック内の相手に鈍足II（5秒）"],
+      ["sp"], ["d", "持っているだけで発動（コロシアム内のみ）"], ["g", "クールダウン: 60秒"],
+    ],
+    stats: [
+      ["発動", "持っているだけ。ダメージを受けたとき（コロシアム内のみ）"], ["クールダウン", "60秒"],
+      ["範囲", "自分を中心に半径3.3ブロック（近接の届く距離とほぼ同じ）"],
+      ["効果", "範囲内の相手全員に鈍足II（移動速度−30%）を5秒"],
+    ],
+    dmg: { head: ["", "なし", "鉄一式", "ダイヤ一式"], rows: [["ダメージ", "—", "—", "—"]] },
+    notes: [
+      "落下ダメージや遠くからの矢でも発動する（そのとき近くに相手がいなければ空振り）",
+      "インベントリのどこに入れていても発動する",
+      "右クリックしても発動しない（説明がアクションバーに出るだけ）",
+    ],
+  },
+  {
+    id: "soul", name: "凍てつく魂", rarity: "LEGENDARY", kind: "SPAI", title: "hulria_2",
+    tier: { normal: "A", hard: "A" },
+    why: {
+      normal: "本体は追尾なしで細い弾の<b>7＋貫通4</b>で、外すと1.5秒動けない。単体では控えめだが、<b>使うたびに専用武器フローズンウイングが手に入る</b>のが本領。",
+      hard: "本体の氷塊は防具で約3.8まで減るが、フローズンウイングの雪は防具を貫通する。30秒ごとにウイングを貯められるのが強み。",
+    },
+    tooltip: [
+      ["g", "相手を貫く氷塊を撃ち出す（射程25）"], ["g", "1人目7・2人目4ダメージ、命中で凍えさせる"],
+      ["g", "発射後1.5秒間その場から動けない"], ["g", "使うたびにフローズンウイングを1つ入手"],
+      ["sp"], ["d", "右クリックで発動（コロシアム内のみ）"], ["g", "クールダウン: 30秒"], ["r", "必要な称号: hulria_2"],
+    ],
+    stats: [
+      ["発動", "右クリック（コロシアム内のみ）"], ["クールダウン", "30秒"],
+      ["必要な称号", "hulria_2（ないと試合ではクマノミイレブンが配られる）"],
+      ["弾速・射程", "秒速33ブロック ・ 25ブロック（約0.76秒で最大射程）"],
+      ["軌道", "まっすぐ（重力・追尾なし）"],
+      ["当たり判定", "相手の当たり判定＋0.2ブロック。最大2人まで貫通"],
+      ["撃った後", "1.5秒間その場に固定（視点は自由、攻撃やアイテムは使える）"],
+      ["おまけ", "フローズンウイングを1つ入手"],
+    ],
+    dmg: { head: ["", "なし", "鉄一式", "ダイヤ一式"], rows: [["1人目", "7", "3.8", "1.9"], ["2人目", "4", "1.9", "1.0"]] },
+    notes: [
+      "剣と同じ扱いなので、盾で防がれる",
+      "当たった相手の画面に霜の演出が出る（見た目だけ。凍結ダメージや鈍足はない）",
+      "ブロックへの当たり判定も0.2ブロック太いので、角に引っかかりやすい",
+      "撃った本人が死亡・場外になると氷塊は消える",
+    ],
+  },
+  {
+    id: "frozen_wing", name: "フローズンウイング", rarity: "SPECIAL", kind: "専用武器",
+    tier: { normal: "S", hard: "S" },
+    why: {
+      normal: "3秒間の<b>飛行と滑空</b>で位置取りが自由になり、軌跡の雪が<b>防具・盾を貫通する凍結ダメージ</b>を与える。1秒ごとに使い直せて、貯めておける。",
+      hard: "雪のダメージは防具を無視するので、ダイヤ相手でも0.7秒ごとに2が確実に入る。防具が固いガチリーグほど価値が上がる。",
+    },
+    tooltip: [
+      ["g", "3秒間、氷の翼をまとう（使うたびに3秒に戻る）"], ["g", "スペースで羽ばたいて2ブロック上昇、滑空もできる"],
+      ["g", "軌跡に舞う雪に触れた相手に0.7秒ごと凍結ダメージ2"],
+      ["sp"], ["d", "右クリックで発動（コロシアム内のみ）"], ["g", "クールダウン: 1秒"], ["q", "凍てつく魂の専用武器（使い切り・64個までスタック）"],
+    ],
+    stats: [
+      ["入手", "凍てつく魂を使うたびに1つ（30秒に1つ）"],
+      ["使用", "右クリック（コロシアム内のみ） ・ 使い切り ・ 64個までスタック"],
+      ["クールダウン", "1秒"],
+      ["翼の時間", "3秒。翼の展開中に使い直すと残り3秒に戻る（加算はされない）"],
+      ["羽ばたき", "スペースで2ブロック上昇 ・ 1秒に2回まで ・ 地上でも空中でも滑空中でも"],
+      ["滑空", "エリトラと同じ（空中で最初にスペースを押すと滑空が始まる）"],
+      ["雪の軌跡", "翼の展開中に通った場所に2.5秒残る ・ 当たり判定は半径0.7ブロック"],
+      ["防御力", "翼の展開中も元のチェストプレートと同じ"],
+    ],
+    dmg: { head: ["", "なし", "鉄一式", "ダイヤ一式"], rows: [["雪（0.7秒ごと）", "2", "2", "2"], ["雪に1秒半いた場合", "約4", "約4", "約4"]] },
+    notes: [
+      "凍結ダメージは防具と盾を貫通し、ノックバックはない。他の攻撃の無敵時間中でも入る",
+      "当たった相手の画面に霜の演出が出る",
+      "時間が切れると元のチェストプレートに戻る。空中で切れるとそのまま落ちる（落下ダメージあり）",
+      "翼の展開中はサバイバル／アドベンチャーでは翼を外せない",
+      "ガチで翼の展開中にキルしても、ダイヤへの昇格は正しく反映される",
+      "落としても持ち主に戻る",
+    ],
+  },
+];
+
+const $ = (id) => document.getElementById(id);
+let league = "normal";
+
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+function renderTiers() {
+  $("leagueNote").textContent = LEAGUE_NOTE[league];
+  document.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.league === league)));
+  const box = $("tiers");
+  box.innerHTML = "";
+  for (const t of ["S", "A", "B", "C"]) {
+    const row = document.createElement("div");
+    row.className = "row";
+    row.innerHTML = `<div class="label ${t.toLowerCase()}" aria-label="${t}ティア">${t}</div><div class="items"></div>`;
+    const items = row.querySelector(".items");
+    const list = WEAPONS.filter((w) => w.tier[league] === t);
+    if (!list.length) items.innerHTML = '<span class="empty">該当なし</span>';
+    for (const w of list) {
+      const r = RARITY[w.rarity];
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tile";
+      btn.innerHTML = `<img src="${ICONS[w.id]}" alt=""><span><span class="nm" style="color:${r.color}">${esc(w.name)}</span><br><span class="sub">${esc(w.kind)} ・ ${esc(r.label)}</span></span>`;
+      btn.addEventListener("click", () => openDetail(w.id));
+      items.appendChild(btn);
+    }
+    box.appendChild(row);
+  }
+}
+
+function openDetail(id) {
+  const w = WEAPONS.find((x) => x.id === id);
+  if (!w) return;
+  const r = RARITY[w.rarity];
+  const t = w.tier[league];
+  $("dIcon").src = ICONS[w.id];
+  $("dName").textContent = w.name;
+  $("dName").style.color = r.color;
+  $("dChips").innerHTML =
+    `<span class="chip tier" style="background:${TIER_COLORS[t]}">${t}ティア（${league === "normal" ? "ノーマル" : "ガチ"}）</span>` +
+    `<span class="chip">${esc(w.kind)}</span><span class="chip" style="color:${r.color}">${esc(r.label)}</span>` +
+    `<span class="chip">ノーマル ${w.tier.normal} ／ ガチ ${w.tier.hard}</span>`;
+  $("dTooltip").innerHTML =
+    `<div class="t" style="color:${r.color}">${esc(w.name)}</div>` +
+    w.tooltip.map(([c, s]) => (c === "sp" ? '<div class="sp"></div>' : `<div class="${c}">${esc(s)}</div>`)).join("");
+  $("dWhy").innerHTML = w.why[league];
+  $("dStats").innerHTML = w.stats.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join("");
+  $("dDmg").innerHTML =
+    `<tr>${w.dmg.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr>` +
+    w.dmg.rows.map((row) => `<tr>${row.map((c, i) => (i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join("")}</tr>`).join("");
+  $("dNotes").innerHTML = w.notes.map((n) => `<li>${esc(n)}</li>`).join("");
+  const d = $("detail");
+  if (!d.open) d.showModal();
+  d.scrollTop = 0;
+  if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
+}
+
+function closeDetail() {
+  $("detail").close();
+}
+
+$("detail").addEventListener("close", () => history.replaceState(null, "", location.pathname + location.search));
+$("detail").addEventListener("click", (e) => { if (e.target === $("detail")) closeDetail(); });
+$("dClose").addEventListener("click", closeDetail);
+document.querySelectorAll(".seg button").forEach((b) =>
+  b.addEventListener("click", () => { league = b.dataset.league; renderTiers(); })
+);
+
+renderTiers();
+if (location.hash) openDetail(location.hash.slice(1));
+</script>
+</body>
+</html>
