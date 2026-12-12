@@ -642,7 +642,7 @@ function tags(w) {
   return (isNaN(cd) ? "" : `<span class="tag">CT ${cd}秒</span>`) +
     (w.line ? `<span class="tag">${esc(w.line)}</span>` : "") +
     (w.title ? `<span class="tag lock">称号 ${esc(w.title)}</span>` : "") +
-    (w.wing ? `<span class="tag wing">＋フローズンウイング</span>` : "");
+    (w.wing ? `<span class="tag wing">専用武器</span>` : "");
 }
 
 function renderDrops() {
