@@ -109,7 +109,7 @@
 <div class="wrap">
   <header>
     <h1>SPAI ティア表</h1>
-    <p>Minecraft 1.19.2 コロシアムPvP Mod「SPAI」 ・ v1.8.0 時点 ・ 武器を押すと説明と細かい仕様が開きます</p>
+    <p>Minecraft 1.19.2 コロシアムPvP Mod「SPAI」 ・ v1.9.0 時点 ・ 武器を押すと説明と細かい仕様が開きます</p>
   </header>
 
   <div class="bar">
@@ -153,10 +153,12 @@
 </dialog>
 
 <script>
-const ICONS = {"clownfish": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB9UlEQVR4nO2VMUgjURCGv4hRAmlPhATirRaBC2Jhky1ED2yPYH2IcFWKI9VdYRGxs1VBGwUR6yB2snCCoJbKkTLZELgURpADF4IQeFdsdu+tWVd3N7KNf/XmwZt/5p/5efCOiBEL81gr5IR1XjyuBso1FKaAQWAgBahq2qGGHwQegVbICVVN23H7+pyL23EAvv7SX513+CUS67x4XI3J8czKN8TZJgB37bZN7heR74CrVFans99/8HevCECto5DPGIwWDwEwWg26D/cAnG5t+5JdhucIkqmPxMfGAPiAAcDj7jIA3YUS5fIqALu/O57kXnaNfASeChitBsme5FYcP1kD4OZg3zeZqqbRQMgq9BWgFXIinzHl5mSNx959LJVlBCCVNS+af15F+tSuUwmdo8+KANOurgpcNZMA5DMGMYuwh8tLk7ii1+3Zh7Fr5Dvg2EitkBPzGzt2LM8coLNQss/l8ipLyiQQzq59I4hn5zBKE2bwZd2+v2om4WCfil4HTOstKQgIZ9fIR9CngN090H24p2vJ3uverYswdnUUUNHrTCX+569JkoNTwkHZ1VGASZCQ/nX3ji34tasbIt+BQD+YX7t6KeD5F3jBj1298kQ+gsAKBLGrGwLtQHE6IX5+kuzaUZ6165sUYBUhx35IZUS+A+/4B2wnDhZvHOXCAAAAAElFTkSuQmCC", "dolphin": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABhklEQVR4nI2TTUsCURiFH8uCFhGDFpYjlRCIKGEgs2gREW2KSggXUUsjyFXboFXQP2jXPwnauRCpIYoQCkMyr4xTIxUIbaZFzTCTM9G7uV/vOfc5F24AnyoUj01rfnZ6FPDr6/M7ANg92EeOxlxm/zIoFI/NtKLQeeuyvbfVQ/SngSVOpJKu/bSieJq4DJzi+OQoALV6G4BEKukZp4fAKQao3t6xmMsBIMkTaFrLm8C63Sm2DMMhyV7PZbKs54s2RdDZHB4ft+e1ehv9xUAXwrUvyROg/iJw5rIyA4RDEiurC9xXLl1UY2MRm8JFoAuBX/mdBdfzRTOtKNyUy65GXQgSqSSvxkePSNNaLK1tAJhBAKPRdL2uLgRGo0n1Z914fvrO/tPrHIMAV2oFMTDFTbmMHI3ZzRaVHI3Zoiu1Qr0zAmoFgADA7PKhOTgqMSRHGI5Pk3198Mx70emn2/gm/WwbXJ+fBOxf5jSZ2dwBoKWWiGTmaakl3muPPWKbwGniefWvssQAX38mplv/RaxuAAAAAElFTkSuQmCC", "feather": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA8UlEQVR4nKWSsWrCUBSGv4izQ9YQKIkXdK+vUOjgKmiHLn2DPoDUPQ/h0BZcMwT6BiFZJcI1WUJWB1/gdkq4kattzFnv/b/zncOx/Ad61aBf/A5AFAaqt4EO6QSIwkAlaYYQbneDKAyUHqwtOhl8ff/gew5SljzP361/AaIwUMfDTp1OZwBse9SEbwJqRSFcpCzJi4rZ4xQh3NYSLdMh1fNKWQKQpFkT1vUBhqbu+rKSNMP3HADGk4V1+bcF0NXieE9eVKyWT613vbtxhM/tWuVFBXBV2wjYrN+a7r7nYNujP8NGg9oC4OX142rwJqBL/QLrZmN1vc52vQAAAABJRU5ErkJggg==", "soul": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABKUlEQVR4nH2TsW6EMBBEH8gCJzJdlIYyBRIfEH4+P5DUEVKKlDSn6846fAiJFNyQheJcgb2zMzu7m318L0s/LABc4gRAFYrtf0wzT95t922dARA8AOQWPKZ5C7LgMc0AtHWG4mO6J7BgBdmjJFUoNnDw0A8LMYGTbMmE9VEJBdZp64yY/tU4sQC8vjwDcDpft28LVHKBL3HCWZMUJLAtR0DrA4ATuGvKXaCO3D4C5ZuT63o8SpXjx1ZLqQP4/LntVAQP72+rWV+/e1ZgZ+rWBQt+xGpLvcQJ1zUlwa+AR2Bbqk3oBFISBVSh4KiuHxZO5yuwzkfXlOQaSctqmY+SBa5CQfCQW2bbHu3FsW22HLjvgmW0I6xjlelexLkCbM12/iXdLpX2IXj4A8J79GabWx4LAAAAAElFTkSuQmCC", "frozen_wing": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAApElEQVR4Xs2PzQ1AQBCFVaMYanJz1IAohaiAFhzdnHCTrLyVt5n9dWSSSZj3zTdk2e+qrHrFzotGt5y5vCkC3XyqcVXWEhozZEGRXDyup3FZ5pxLkSVAsOxPxwTMwcpcAzJ0AR6QRzwBfwHdTocnwIw5WE/AAB0TMHe/UAP1sJnlmIASvFsCQpAQkgCeKQfjLROiwIVSmVUEQ0AqM4UwBbzl39QNomtkHuxEmuIAAAAASUVORK5CYII="};
+const ICONS = {"clownfish": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAB9UlEQVR4nO2VMUgjURCGv4hRAmlPhATirRaBC2Jhky1ED2yPYH2IcFWKI9VdYRGxs1VBGwUR6yB2snCCoJbKkTLZELgURpADF4IQeFdsdu+tWVd3N7KNf/XmwZt/5p/5efCOiBEL81gr5IR1XjyuBso1FKaAQWAgBahq2qGGHwQegVbICVVN23H7+pyL23EAvv7SX513+CUS67x4XI3J8czKN8TZJgB37bZN7heR74CrVFans99/8HevCECto5DPGIwWDwEwWg26D/cAnG5t+5JdhucIkqmPxMfGAPiAAcDj7jIA3YUS5fIqALu/O57kXnaNfASeChitBsme5FYcP1kD4OZg3zeZqqbRQMgq9BWgFXIinzHl5mSNx959LJVlBCCVNS+af15F+tSuUwmdo8+KANOurgpcNZMA5DMGMYuwh8tLk7ii1+3Zh7Fr5Dvg2EitkBPzGzt2LM8coLNQss/l8ipLyiQQzq59I4hn5zBKE2bwZd2+v2om4WCfil4HTOstKQgIZ9fIR9CngN090H24p2vJ3uverYswdnUUUNHrTCX+569JkoNTwkHZ1VGASZCQ/nX3ji34tasbIt+BQD+YX7t6KeD5F3jBj1298kQ+gsAKBLGrGwLtQHE6IX5+kuzaUZ6165sUYBUhx35IZUS+A+/4B2wnDhZvHOXCAAAAAElFTkSuQmCC", "dolphin": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABhklEQVR4nI2TTUsCURiFH8uCFhGDFpYjlRCIKGEgs2gREW2KSggXUUsjyFXboFXQP2jXPwnauRCpIYoQCkMyr4xTIxUIbaZFzTCTM9G7uV/vOfc5F24AnyoUj01rfnZ6FPDr6/M7ANg92EeOxlxm/zIoFI/NtKLQeeuyvbfVQ/SngSVOpJKu/bSieJq4DJzi+OQoALV6G4BEKukZp4fAKQao3t6xmMsBIMkTaFrLm8C63Sm2DMMhyV7PZbKs54s2RdDZHB4ft+e1ehv9xUAXwrUvyROg/iJw5rIyA4RDEiurC9xXLl1UY2MRm8JFoAuBX/mdBdfzRTOtKNyUy65GXQgSqSSvxkePSNNaLK1tAJhBAKPRdL2uLgRGo0n1Z914fvrO/tPrHIMAV2oFMTDFTbmMHI3ZzRaVHI3Zoiu1Qr0zAmoFgADA7PKhOTgqMSRHGI5Pk3198Mx70emn2/gm/WwbXJ+fBOxf5jSZ2dwBoKWWiGTmaakl3muPPWKbwGniefWvssQAX38mplv/RaxuAAAAAElFTkSuQmCC", "feather": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA8UlEQVR4nKWSsWrCUBSGv4izQ9YQKIkXdK+vUOjgKmiHLn2DPoDUPQ/h0BZcMwT6BiFZJcI1WUJWB1/gdkq4kattzFnv/b/zncOx/Ad61aBf/A5AFAaqt4EO6QSIwkAlaYYQbneDKAyUHqwtOhl8ff/gew5SljzP361/AaIwUMfDTp1OZwBse9SEbwJqRSFcpCzJi4rZ4xQh3NYSLdMh1fNKWQKQpFkT1vUBhqbu+rKSNMP3HADGk4V1+bcF0NXieE9eVKyWT613vbtxhM/tWuVFBXBV2wjYrN+a7r7nYNujP8NGg9oC4OX142rwJqBL/QLrZmN1vc52vQAAAABJRU5ErkJggg==", "soul": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABKUlEQVR4nH2TsW6EMBBEH8gCJzJdlIYyBRIfEH4+P5DUEVKKlDSn6846fAiJFNyQheJcgb2zMzu7m318L0s/LABc4gRAFYrtf0wzT95t922dARA8AOQWPKZ5C7LgMc0AtHWG4mO6J7BgBdmjJFUoNnDw0A8LMYGTbMmE9VEJBdZp64yY/tU4sQC8vjwDcDpft28LVHKBL3HCWZMUJLAtR0DrA4ATuGvKXaCO3D4C5ZuT63o8SpXjx1ZLqQP4/LntVAQP72+rWV+/e1ZgZ+rWBQt+xGpLvcQJ1zUlwa+AR2Bbqk3oBFISBVSh4KiuHxZO5yuwzkfXlOQaSctqmY+SBa5CQfCQW2bbHu3FsW22HLjvgmW0I6xjlelexLkCbM12/iXdLpX2IXj4A8J79GabWx4LAAAAAElFTkSuQmCC", "frozen_wing": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAApElEQVR4Xs2PzQ1AQBCFVaMYanJz1IAohaiAFhzdnHCTrLyVt5n9dWSSSZj3zTdk2e+qrHrFzotGt5y5vCkC3XyqcVXWEhozZEGRXDyup3FZ5pxLkSVAsOxPxwTMwcpcAzJ0AR6QRzwBfwHdTocnwIw5WE/AAB0TMHe/UAP1sJnlmIASvFsCQpAQkgCeKQfjLROiwIVSmVUEQ0AqM4UwBbzl39QNomtkHuxEmuIAAAAASUVORK5CYII=", "dark_metro": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAwklEQVR4XmNgoDWQEzL7L8qjBsbocngBSCMIS/LrgrGyqB1xhqBrRDYAryG4NKIbgNUQfBqxGQDioxhCyHaQYmRDYAGLYkCl/wYMQ2ChD8Mwi/z16jENsFNJ/b+q4jXcdFwaQWrsVNIwDQC5AKYAZghMI0gMoTkV0wUgDswFIEmYd0A2TUm7gKEZRKMYgG4ITAHMuSBDYJpBBnOwCGBPCzBDQC6AsNOgNkL8DMIgzRi2IwOYISCaoI24AMw2omykFAAAW7DptiL5F78AAAAASUVORK5CYII=", "rental_ressha": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABAUlEQVR4XqWSIQ/CMBCFJ1GEIBDTyM2BAYJHYNEkGIIFZgGL4Rcg+QmE4HE4lpDgCL8AAQRXeM1e2dqtWcIll/ba9767LnMcSyxaZcHU76xB03FYFZd5Ta65ILrxNPFkYo+0QnBJ8XXZVCacscY+E4KLvldUgDgkXgMCXcK87lTk4a7nKhPFeg0dclwv/SAAIAEQj7N47UfKwKQRGpgNwH3TlRAYAYA4y3hbtU1AOPXF+zBTEBjSjNCEgW8CMAEFfA6NOFPmbyNjAhScAJd8Djo9twPDjDUB0CEUcFxAaAa44RbS/wVCMIHcB1HH6M1ImI3u8SCEH83aMSvYLVfHf+MDTYJmXdWrknoAAAAASUVORK5CYII=", "nature_land": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAs0lEQVR4XmNgGLQgU17xPwyjyxEEIE333er+L2VnAGOSDQFpgGlu4mb97yoiCjcAp6sUktT+K5QagyVACkAaYRhmALLLkA2FGADUDMZAg0B8kAIYBvEt+PjBNmNzFcIAoGZxZ2m4BEgTDIPEQfLIhqIAmGYQRtYIk4N5EeZCrACmCWQDLLBgtiF7EdmVcABSCLMRPRphhsBciGEAsmYQwBeNWAG6AhAfppkoA7AB9GgcvAAAZo6THcnGYyEAAAAASUVORK5CYII=", "tomi_wind": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAsElEQVR4XmNgGL5Au2Dyf2SMLo8TbH35/f+P////r3v+DYzrTjz677/8DPGGgBTCDLn19TfcENsJ28BiIDl0PWDQcOrxfwm/PLBCmCYYBvFhBoLUoOsFA5DJIEmQc2GakDWCxEGGg9SALEPXzwBSBFIMUggzBIZhmkHeA6nD6Q1sfodpBvHxaoYBWDgguwSkGaQRq9PRAUgRyKkwQ0A0zO/oanECkG0wG0GGkaR56AEAjtECbYU62gIAAAAASUVORK5CYII="};
 const RARITY = {
   COMMON: { label: "コモン", color: "#CFCFCF" },
   UNCOMMON: { label: "アンコモン", color: "#55FF55" },
+  RARE: { label: "レア", color: "#55AAFF" },
+  EPIC: { label: "エピック", color: "#C060FF" },
   LEGENDARY: { label: "レジェンダリー", color: "#FFAA00" },
   SPECIAL: { label: "凍てつく魂で入手", color: "#55FFFF" },
 };
@@ -273,6 +275,115 @@ const WEAPONS = [
     ],
   },
   {
+    id: "dark_metro", name: "ダークメトロ", rarity: "UNCOMMON", kind: "SPAI", line: "白木メトロ代表",
+    tier: { normal: "A", hard: "A" },
+    why: {
+      normal: "半径6ブロックの相手全員に<b>2ダメージ＋盲目＋ウィザーII（5秒）</b>。ウィザーで合計約6〜7ダメージ入るうえ、盲目で相手はダッシュできず周りも見えない。近づかないと当たらないのが難点。",
+      hard: "最初の2ダメージは防具で減るが、<b>ウィザーは防具を無視</b>するので合計はほとんど落ちない。盾でも防げない。即時回復ポーションで帳消しにされやすいのは注意。",
+    },
+    tooltip: [
+      ["g", "半径6ブロック内の相手を闇に包む（白木メトロ代表）"], ["g", "2ダメージ＋盲目とウィザーII（5秒）"],
+      ["g", "ウィザーは防具を無視して1秒ごとに1ダメージ"],
+      ["sp"], ["d", "右クリックで発動（コロシアム内のみ）"], ["g", "クールダウン: 35秒"],
+    ],
+    stats: [
+      ["発動", "右クリック（コロシアム内のみ）"], ["クールダウン", "35秒"],
+      ["範囲", "自分を中心に半径6ブロック（壁越しにも届く）"],
+      ["効果", "範囲内の相手全員に2ダメージ、盲目5秒、ウィザーII 5秒"],
+      ["盲目", "視界が暗くなり、ダッシュできなくなる"],
+      ["ウィザーII", "1秒ごとに1ダメージ（防具・盾を無視）。5秒で約4〜5ダメージ"],
+    ],
+    dmg: { head: ["", "なし", "鉄一式", "ダイヤ一式"], rows: [["発動時", "2", "0.9", "0.4"], ["ウィザー（5秒）", "約4〜5", "約4〜5", "約4〜5"], ["合計", "約6〜7", "約5〜6", "約5"]] },
+    notes: [
+      "発動時の2ダメージは盾で防げるが、盲目とウィザーは盾で構えていてもかかる",
+      "牛乳はないので、効果は5秒間消せない。即時回復で体力を戻すことはできる",
+      "ウィザーで倒れた場合も、最初の一撃でダメージを入れているので、キルは使い手に入りやすい",
+      "範囲内に相手がいなくてもクールダウンは消費する",
+    ],
+  },
+  {
+    id: "rental_ressha", name: "レンタルレッシャ", rarity: "EPIC", kind: "SPAI", line: "長急電鉄代表",
+    tier: { normal: "C", hard: "B" },
+    why: {
+      normal: "ノーマルは全員同じ装備なので、入れ替えても中身はほぼ同じ。相手がポーションや矢を温存していれば奪えるのと、食事・弓・盾の構えを止められるのが主な使い道。",
+      hard: "防具も入れ替わるので、<b>キルを重ねてダイヤが多い相手から10秒間ダイヤを借りられる</b>。ただし相手は選べず（いちばん近い相手）、自分の方がダイヤが多いと逆効果。",
+    },
+    tooltip: [
+      ["g", "いちばん近い相手と持ち物を入れ替える（長急電鉄代表）"], ["g", "10秒後に返却。防具・左手も対象"],
+      ["g", "SPAIとフローズンウイングは入れ替わらない"],
+      ["sp"], ["d", "右クリックで発動（コロシアム内のみ）"], ["g", "クールダウン: 45秒"],
+    ],
+    stats: [
+      ["発動", "右クリック（コロシアム内のみ）"], ["クールダウン", "45秒（相手がいないときは消費しない）"],
+      ["相手", "コロシアム内でいちばん近い相手（距離の制限なし）。レンタル中の人は選ばれない"],
+      ["入れ替わる物", "インベントリ全部・防具4か所・左手（同じ枠どうしで交換）"],
+      ["入れ替わらない物", "SPAI、フローズンウイング（展開中の翼を含む）。これらが入っている枠は、その枠ごとそのまま"],
+      ["時間", "10秒後に、その時に持っている物どうしをもう一度入れ替えて返却"],
+    ],
+    dmg: { head: ["", "なし", "鉄一式", "ダイヤ一式"], rows: [["ダメージ", "—", "—", "—"]] },
+    notes: [
+      "借りている間に食べた肉・飲んだポーション・撃った矢は、減ったまま返る",
+      "入れ替えた瞬間、両者の食事・弓を引く動作・盾の構えが止まる",
+      "どちらかが脱落・切断した時や試合終了時は、その場ですぐ返却される",
+      "ガチでレンタル中にキルした場合、防具の昇格は返却後に自分の防具で行われる",
+      "自分がレンタル中（入れ替えられている間も含む）は使えない",
+    ],
+  },
+  {
+    id: "nature_land", name: "ネイチャーランド", rarity: "RARE", kind: "SPAI", line: "科山鉄道代表",
+    tier: { normal: "A", hard: "A" },
+    why: {
+      normal: "周りに<b>スイートベリーの茂みを最大30株</b>生やし、<b>自分だけ無傷で</b>戦える陣地を作る。相手は茂みの中で鈍足IIIになり、0.5秒ごとに1ダメージ。斧で殴りに来た相手を足止めできる。",
+      hard: "トゲのダメージは<b>防具も盾も貫通</b>するので、ダイヤ相手でも減らない。陣地から離れて弓で戦われると効果が薄い。",
+    },
+    tooltip: [
+      ["g", "周囲7ブロックにスイートベリーを大量発生（科山鉄道代表）"], ["g", "触れた相手に鈍足IIIと0.5秒ごと1ダメージ（防具無視）"],
+      ["g", "自分には無害。10秒で枯れる"],
+      ["sp"], ["d", "右クリックで発動（コロシアム内のみ）"], ["g", "クールダウン: 40秒"],
+    ],
+    stats: [
+      ["発動", "右クリック（コロシアム内のみ）"], ["クールダウン", "40秒"],
+      ["範囲", "自分を中心に半径7ブロック、最大30株（地面の上の空いている所だけ。高さは足元の±2〜3ブロック）"],
+      ["持続", "10秒で枯れて消える"],
+      ["茂みの中の相手", "鈍足III（移動速度−45%）＋0.5秒ごとに1ダメージ（防具・盾を無視、ノックバックなし）"],
+      ["自分", "茂みの中でも何も起きない（バニラの茂みと違い、引っかからない）"],
+    ],
+    dmg: { head: ["", "なし", "鉄一式", "ダイヤ一式"], rows: [["トゲ（0.5秒ごと）", "1", "1", "1"], ["茂みに2秒いた場合", "約4", "約4", "約4"]] },
+    notes: [
+      "茂みに当たり判定はなく、矢や技は素通りする",
+      "使い手が脱落・切断すると、その場で茂みが全部消える",
+      "茂みはアイテムを落とさない。サーバーが止まっても次に読み込まれた時に消える",
+      "トゲは他の攻撃の無敵時間中でも入る",
+    ],
+  },
+  {
+    id: "tomi_wind", name: "トーミウィンド", rarity: "RARE", kind: "SPAI", line: "東御鉄道代表",
+    tier: { normal: "B", hard: "B" },
+    why: {
+      normal: "正面の相手を<b>十数ブロック吹き飛ばす</b>。盾を構えていても飛ぶので、斧で詰めてくる相手を引きはがせる。下を向けば約8ブロック浮上して逃げられ、25秒ごとに使える。ダメージは3と控えめ。",
+      hard: "吹き飛ばしは防具の影響を受けない。3ダメージは鉄一式で約1.4まで減るので、引きはがしと逃げの技。高所から落とせれば落下ダメージも狙える。",
+    },
+    tooltip: [
+      ["g", "正面に爆風を放ち、相手を遠くへ吹き飛ばす（東御鉄道代表）"], ["g", "射程8ブロック、3ダメージ。盾で構えても吹き飛ぶ"],
+      ["g", "下を向いて使うと約8ブロック浮上（着地の落下ダメージなし）"],
+      ["sp"], ["d", "右クリックで発動（コロシアム内のみ）"], ["g", "クールダウン: 25秒"],
+    ],
+    stats: [
+      ["発動", "右クリック（コロシアム内のみ）"], ["クールダウン", "25秒"],
+      ["爆風の範囲", "向いている方向の±40°、8ブロック以内（壁の向こうには届かない）。何人でも当たる"],
+      ["吹き飛ばし", "向いている方向へ水平に強く＋少し上へ。平地で十数ブロック飛ぶ"],
+      ["浮上", "50°より下を向いて使うと、爆風が足元に出て自分が約8ブロック浮上。半径3.5ブロック内の相手は外へ押し出される（ダメージなし）"],
+      ["着地", "浮上した後の着地では落下ダメージを受けない"],
+    ],
+    dmg: { head: ["", "なし", "鉄一式", "ダイヤ一式"], rows: [["爆風", "3", "1.4", "0.7"]] },
+    notes: [
+      "盾で構えると3ダメージは防げるが、吹き飛ばしは防げない",
+      "吹き飛ばされた相手は落下ダメージを受ける（高い所から落とすほど大きい）",
+      "コロシアムの外まで飛ばされた参加者は、自分のスポーン地点に戻される",
+      "浮上中にフローズンウイングを使うと、高い所から滑空を始められる",
+    ],
+  },
+  {
     id: "frozen_wing", name: "フローズンウイング", rarity: "SPECIAL", kind: "専用武器",
     tier: { normal: "S", hard: "S" },
     why: {
@@ -350,6 +461,7 @@ function openDetail(id) {
   $("dChips").innerHTML =
     `<span class="chip tier" style="background:${TIER_COLORS[t]}">${t}ティア（${league === "normal" ? "ノーマル" : "ガチ"}）</span>` +
     `<span class="chip">${esc(w.kind)}</span><span class="chip" style="color:${r.color}">${esc(r.label)}</span>` +
+    (w.line ? `<span class="chip">${esc(w.line)}</span>` : "") +
     `<span class="chip">ノーマル ${w.tier.normal} ／ ガチ ${w.tier.hard}</span>`;
   $("dTooltip").innerHTML =
     `<div class="t" style="color:${r.color}">${esc(w.name)}</div>` +
